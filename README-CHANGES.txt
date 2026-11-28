@@ -38,6 +38,7 @@ Customer Stories gallery update:
 - Hovering a photo enlarges its card slightly. Clicking opens a full-size lightbox that can be closed with Escape, the close button, or the backdrop.
 - Review-card photos no longer repeat in the photo galleries. Admin has separate review and photo-only sections; unnamed sets feed the strip, while sets with the same customer/group name merge into swipeable albums below it.
 - Photo-only uploads no longer require hand-written image descriptions to save; a useful default description is stored automatically. Use “Add photo set” in the Photo-only galleries section, then “Save photo set” to publish it. Photos attached to a review card stay with that card and are not duplicated in the gallery.
+- In photo-only sets, each photo has a “Dress / outfit description” field. The description is used as the caption when a visitor opens that photo; no database migration is needed.
 - New entries start at the top. Admin supports drag or up/down controls to reorder stories and photo sets, and up/down controls to reorder photos inside each set. Save the story or photo set to publish its photo order. Review cards and albums use a wider responsive grid that fits up to four cards per row on wide screens and adapts down to mobile.
 - This update reuses the existing v38 Customer Stories table and needs no additional database migration.
 - The empty Celebration albums section is hidden; it appears only when named photo albums have been added.
