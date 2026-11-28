@@ -1726,7 +1726,7 @@ body:has(.cs-page)>header.top,body:has(.cs-page)>footer{display:none}
 .cs-gallery{max-width:1840px;margin:clamp(42px,6vw,72px) auto 0;padding-top:27px;border-top:1px solid var(--cs-line)}
 .cs-gallery-heading{margin-bottom:17px}
 .cs-gallery-heading h2{margin:5px 0 0;font:400 clamp(25px,3.4vw,38px)/1.14 var(--font-cormorant,Georgia),serif}
-.cs-photo-strip{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x;cursor:grab;outline-offset:4px;padding:13px 4px 15px;margin:-8px -4px -15px}
+.cs-photo-strip{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x;cursor:grab;outline-offset:4px;padding:13px 4px 15px;margin:-8px -4px -15px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%)}
 .cs-photo-strip::-webkit-scrollbar{display:none}
 .cs-photo-strip:focus-visible{outline:2px solid var(--cs-wine)}
 .cs-photo-strip-track{display:flex;width:max-content;gap:14px;will-change:transform;animation:cs-photo-strip-marquee var(--cs-loop-duration,32s) linear infinite}
@@ -1787,6 +1787,11 @@ body:has(.cs-page)>header.top,body:has(.cs-page)>footer{display:none}
 .adm .stg-story-flags input{accent-color:var(--wine)}
 .adm .stg-story-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .adm .stg-story-photo{display:grid;align-content:start;gap:9px;min-width:0;padding:9px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--wine) 2%,var(--card))}
+.adm .stg-story-photo-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--mut);font-size:12px;font-weight:650}
+.adm .stg-story-photo-order{display:flex;gap:4px}
+.adm .stg-story-photo-order button{display:grid;place-items:center;width:27px;height:27px;padding:0;border:1px solid var(--line);border-radius:7px;background:#fffdfa;color:var(--mut);font:600 14px/1 Arial,sans-serif;cursor:pointer}
+.adm .stg-story-photo-order button:disabled{opacity:.4;cursor:default}
+.adm .stg-story-photo-order button:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
 .adm .stg-story-photo>img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:7px;background:#efe4dc}
 .adm .stg-story-photo-empty{display:grid;place-items:center;width:100%;aspect-ratio:4/5;border-radius:7px;background:#efe4dc;color:var(--mut);font-size:12px;text-align:center}
 .adm .stg-story-photo .stg-f{gap:5px}

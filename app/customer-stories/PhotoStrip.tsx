@@ -98,7 +98,7 @@ export default function PhotoStrip({ photos }: { photos: StoryPhoto[] }) {
       className="cs-photo-strip"
       ref={viewport}
       role="region"
-      aria-label="Customer celebration photos. The gallery moves from left to right. Hover to pause and enlarge, click to view a larger photo, or swipe to browse."
+      aria-label="Customer celebration photos. The gallery moves continuously from right to left. Hover to pause and enlarge, click to view a larger photo, or swipe to browse."
       aria-roledescription="photo gallery"
       data-paused={paused}
       tabIndex={0}

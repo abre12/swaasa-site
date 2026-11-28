@@ -13,7 +13,7 @@ type Story = {
   originalStoragePaths: string[]; sort_order: number; is_published: boolean; show_in_gallery: boolean
 }
 
-function PhotoPreview({ photo, busy, onAlt, onRemove }: { photo: StoryPhoto; busy: boolean; onAlt: (alt_text: string) => void; onRemove: () => void }) {
+function PhotoPreview({ photo, index, count, busy, onAlt, onRemove, onMove }: { photo: StoryPhoto; index: number; count: number; busy: boolean; onAlt: (alt_text: string) => void; onRemove: () => void; onMove: (offset: -1 | 1) => void }) {
   const [src, setSrc] = useState(photo.image_url)
   useEffect(() => {
     if (!photo.file) { setSrc(photo.image_url); return }
@@ -22,6 +22,10 @@ function PhotoPreview({ photo, busy, onAlt, onRemove }: { photo: StoryPhoto; bus
     return () => URL.revokeObjectURL(url)
   }, [photo.file, photo.image_url])
   return <div className="stg-story-photo">
+    <div className="stg-story-photo-top"><span>Photo {index + 1}</span><div className="stg-story-photo-order" aria-label={`Reorder photo ${index + 1}`}>
+      <button type="button" disabled={busy || index === 0} onClick={() => onMove(-1)} aria-label={`Move photo ${index + 1} earlier`} title="Move earlier">↑</button>
+      <button type="button" disabled={busy || index === count - 1} onClick={() => onMove(1)} aria-label={`Move photo ${index + 1} later`} title="Move later">↓</button>
+    </div></div>
     {src ? <img src={src} alt="" /> : <div className="stg-story-photo-empty">Photo pending upload</div>}
     <label className="stg-f"><span className="stg-l">Image description <small>(optional)</small></span><input disabled={busy} value={photo.alt_text} maxLength={180} onChange={e => onAlt(e.target.value)} placeholder="Describe the photo" /><small>Leave blank to use a general celebration photo description.</small></label>
     <button className="btn alt sm" type="button" disabled={busy} onClick={onRemove}>Remove photo</button>
@@ -67,6 +71,20 @@ export default function CustomerStoriesSettings({ ctx }: { ctx: any }) {
 
   function edit(localKey: string, update: Partial<Story>) {
     setItems(rows => rows.map(row => row.localKey === localKey ? { ...row, ...update } : row))
+  }
+
+  function movePhoto(storyKey: string, photoKey: string, offset: -1 | 1) {
+    setItems(rows => rows.map(row => {
+      if (row.localKey !== storyKey) return row
+      const photos = [...row.photos]
+      const index = photos.findIndex(photo => photo.localKey === photoKey)
+      const target = index + offset
+      if (index < 0 || target < 0 || target >= photos.length) return row
+      const previous = photos[index]
+      photos[index] = photos[target]
+      photos[target] = previous
+      return { ...row, photos }
+    }))
   }
 
   function addStory() {
@@ -253,8 +271,9 @@ export default function CustomerStoriesSettings({ ctx }: { ctx: any }) {
           ? <label><input type="checkbox" disabled={locked} checked={item.is_published} onChange={e => edit(item.localKey, { is_published: e.target.checked })} /> Show review on Customer Stories</label>
           : <label><input type="checkbox" disabled={locked} checked={item.is_published && item.show_in_gallery} onChange={e => edit(item.localKey, { is_published: e.target.checked, show_in_gallery: e.target.checked })} /> Show photos in the public gallery</label>}
       </div>
-      {item.photos.length > 0 && <div className="stg-story-photos">{item.photos.map(photo => <PhotoPreview key={photo.localKey} photo={photo} busy={locked}
+      {item.photos.length > 0 && <div className="stg-story-photos">{item.photos.map((photo, photoIndex) => <PhotoPreview key={photo.localKey} photo={photo} index={photoIndex} count={item.photos.length} busy={locked}
         onAlt={alt_text => edit(item.localKey, { photos: item.photos.map(current => current.localKey === photo.localKey ? { ...current, alt_text } : current) })}
+        onMove={offset => movePhoto(item.localKey, photo.localKey, offset)}
         onRemove={() => edit(item.localKey, { photos: item.photos.filter(current => current.localKey !== photo.localKey) })} />)}</div>}
       <label className="stg-f stg-story-upload"><span className="stg-l">{isReview ? 'Add photos to this review card' : 'Add photos to this gallery set'}</span><input type="file" disabled={locked} accept="image/png,image/jpeg,image/webp" multiple onChange={e => { addPhotos(item, e.target.files); e.currentTarget.value = '' }} /><small>PNG, JPG or WebP · up to 12 MB each · select several photos to create a swipeable set</small></label>
       <div className="stg-story-save"><small>{isReview ? item.is_published ? 'Published as a review card after saving.' : 'Hidden from the public stories page.' : item.customer_name.trim() ? 'Photos in this set are grouped in one swipeable album.' : 'These photos appear by themselves in the auto-moving celebrations strip. Add at least two unnamed photos for automatic movement.'}</small><button className="btn sm" type="button" disabled={locked} onClick={() => void save(item)}>{busy === item.localKey ? 'Saving…' : item.id ? 'Save changes' : isReview ? 'Add review' : 'Save photo set'}</button></div>
@@ -264,7 +283,7 @@ export default function CustomerStoriesSettings({ ctx }: { ctx: any }) {
   return <div className="stg-stories">
     {error && <p className="stg-stories-error" role="alert">{error}</p>}
     <section className="stg-stories-section" aria-labelledby="stg-reviews-title">
-      <div className="stg-stories-intro"><div><h3 className="stg-gh" id="stg-reviews-title">Review cards</h3><p className="stg-gd">These entries include a customer name and their words. Their photos stay with the review and are not repeated in the photo galleries. Drag the grip or use the arrows, then save the order.</p></div>
+      <div className="stg-stories-intro"><div><h3 className="stg-gh" id="stg-reviews-title">Review cards</h3><p className="stg-gd">These entries include a customer name and their words. Their photos stay with the review and are not repeated in the photo galleries. Drag the grip or use the arrows, then save the order. Use the arrows on a photo to change its place in the slideshow, then save that review.</p></div>
         <div className="stg-stories-actions"><button className="btn alt sm" type="button" onClick={() => void saveOrder('stories')} disabled={!orderDirty.stories || busy !== null || orderSaving !== null}>{orderSaving === 'stories' ? 'Saving order…' : 'Save order'}</button><button className="btn" type="button" onClick={addStory} disabled={loading || busy !== null || orderSaving !== null}><Ic n="plus" s={17} /> Add review</button></div>
       </div>
       {loading ? <p className="mut" style={{ margin: 0 }}>Loading customer stories…</p> : reviewItems.length === 0
@@ -273,7 +292,7 @@ export default function CustomerStoriesSettings({ ctx }: { ctx: any }) {
     </section>
 
     <section className="stg-stories-section" aria-labelledby="stg-gallery-title">
-      <div className="stg-stories-intro"><div><h3 className="stg-gh" id="stg-gallery-title">Photo-only galleries</h3><p className="stg-gd">Use Add photo set here for images you want in the separate public gallery; photos attached to review cards stay with those cards to avoid duplication. Leave the album name blank for the auto-moving celebrations strip, or enter the same customer name on related sets to group them into a swipeable album. The strip starts moving once it has at least two unnamed photos. Drag the grip or use the arrows to change order.</p></div>
+      <div className="stg-stories-intro"><div><h3 className="stg-gh" id="stg-gallery-title">Photo-only galleries</h3><p className="stg-gd">Use Add photo set here for images you want in the separate public gallery; photos attached to review cards stay with those cards to avoid duplication. Leave the album name blank for the auto-moving celebrations strip, or enter the same customer name on related sets to group them into a swipeable album. The strip starts moving once it has at least two unnamed photos. Drag the grip or use the arrows to change photo-set order. Use the arrows on a photo to reorder images within that set, then save it.</p></div>
         <div className="stg-stories-actions"><button className="btn alt sm" type="button" onClick={() => void saveOrder('gallery')} disabled={!orderDirty.gallery || busy !== null || orderSaving !== null}>{orderSaving === 'gallery' ? 'Saving order…' : 'Save order'}</button><button className="btn" type="button" onClick={addGallerySet} disabled={loading || busy !== null || orderSaving !== null}><Ic n="plus" s={17} /> Add photo set</button></div>
       </div>
       {loading ? <p className="mut" style={{ margin: 0 }}>Loading photo gallery…</p> : galleryItems.length === 0
