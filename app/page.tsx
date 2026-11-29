@@ -9,6 +9,8 @@ import { INSTAGRAM_URL, REELS } from '@/lib/reels'
 import { getGoogleReviews } from '@/lib/reviews'
 import { getCuratedLookbook } from '@/lib/lookbook'
 import { getPhotoStripSpeeds } from '@/lib/photo-strip-settings'
+import { getHomepageJournalVisibility } from '@/lib/home-journal'
+import JournalHomeSection from '@/components/JournalHomeSection'
 import { faqSchema, guidePages } from '@/lib/seo-content'
 import { getPublicFaqs } from '@/lib/faq-data'
 import { HERO_IMAGE, STUDIO_IMAGE, STUDIO_STEPS } from '@/lib/home-content'
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic'
 
 export default async function Home() {
-  const [google, faqs, lookTiles, lookCaption, lookbook, stripSpeeds] = await Promise.all([getGoogleReviews(), getPublicFaqs(), getHomepageLookTiles(), getHomepageLookCaption(), getCuratedLookbook(), getPhotoStripSpeeds()])
+  const [google, faqs, lookTiles, lookCaption, lookbook, stripSpeeds, showJournal] = await Promise.all([getGoogleReviews(), getPublicFaqs(), getHomepageLookTiles(), getHomepageLookCaption(), getCuratedLookbook(), getPhotoStripSpeeds(), getHomepageJournalVisibility()])
   const phone = (process.env.STORE_PHONE || '').trim()
   const phoneHref = phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : ''
   const contactHref = phoneHref || INSTAGRAM_URL
@@ -130,6 +132,8 @@ export default async function Home() {
         </div>
       </section>}
 
+      {showJournal && <JournalHomeSection />}
+
       <section className="ch-offer-contact rn-visit" id="visit" aria-label="Visit our studio">
         <div><p className="ch-kicker">VISIT OUR STUDIO</p><address><b>SWAASA Boutique</b><span>2nd Floor, opposite India Post</span><span>Karamana, Thiruvananthapuram, Kerala 695002</span>{hours && <span>{hours}</span>}</address></div>
         <div className="ch-offer-actions"><a className="ch-directions" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
@@ -140,7 +144,7 @@ export default async function Home() {
       </section>
 
       <footer className="ch-footer"><Link className="ch-brand" href="/" aria-label="Swaasa home"><img src="/logo-mark.png" alt="" width={200} height={196} /><span><b>Swaasa</b><small>Wedding Rentals</small></span></Link>
-        <span>{guidePages().map((g, i) => <span key={g.path}>{i > 0 && ' · '}<Link href={g.path}>{g.label}</Link></span>)} · <Link href="/customer-stories">Customer Stories</Link><br />Thoughtfully chosen for your celebrations · Thiruvananthapuram, Kerala</span><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <span>{guidePages().map((g, i) => <span key={g.path}>{i > 0 && ' · '}<Link href={g.path}>{g.label}</Link></span>)} · <Link href="/journal">Journal</Link> · <Link href="/customer-stories">Customer Stories</Link><br />Thoughtfully chosen for your celebrations · Thiruvananthapuram, Kerala</span><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
       </footer>
     </div>
 

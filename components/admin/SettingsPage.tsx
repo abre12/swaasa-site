@@ -8,6 +8,7 @@ import HomeImagesSettings from './HomeImagesSettings'
 import CustomerStoriesSettings from './CustomerStoriesSettings'
 import GoogleReviewsSettings from './GoogleReviewsSettings'
 import CuratedLookbookSettings from './CuratedLookbookSettings'
+import JournalSettings from './JournalSettings'
 
 // The owner's Settings page: a list of topics on the left and one panel per topic on the right.
 // Every setting that used to sit in one long page is still here, grouped by what it controls.
@@ -27,6 +28,7 @@ const TABS = [
   { id: 'stories', label: 'Customer Stories', icon: 'camera', title: 'Customer stories', sub: 'Manage review cards, unnamed photos, swipeable customer albums, and their display order.' },
   { id: 'google-reviews', label: 'Google Reviews', icon: 'help', title: 'Google reviews', sub: 'Add, edit, publish, and arrange the review cards shown on your homepage.' },
   { id: 'lookbook', label: 'Curated Lookbook', icon: 'camera', title: 'Curated lookbook', sub: 'Choose the customer looks and dress descriptions in the homepage carousel.' },
+  { id: 'journal', label: 'Journal', icon: 'help', title: 'Journal', sub: 'Control whether the wedding guides appear on your public homepage.' },
 ] as const
 type TabId = typeof TABS[number]['id']
 
@@ -151,6 +153,8 @@ export default function SettingsPage({ ctx, mfaRequired }: { ctx: any; mfaRequir
       {panel('google-reviews', <div className="stg-body"><GoogleReviewsSettings ctx={ctx} /></div>)}
 
       {panel('lookbook', <div className="stg-body"><CuratedLookbookSettings ctx={ctx} /></div>)}
+
+      {panel('journal', <JournalSettings ctx={ctx} />)}
     </div>
   </div>
 }

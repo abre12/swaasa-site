@@ -4839,3 +4839,7 @@ create policy site_gallery_settings_owner_update on public.site_gallery_settings
   with check ((select public.is_owner()));
 
 commit;
+
+-- Migration v43: owner-controlled visibility for the homepage Journal preview.
+alter table public.site_home_content
+  add column if not exists show_journal boolean not null default true;

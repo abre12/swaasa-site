@@ -16,7 +16,7 @@ export async function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname, isApi = path.startsWith('/api/')
   const publicImage = path === '/home-hero-luxury.jpg' || path === '/studio-boutique-visit.jpg' ||
     (/^\/(?:category-images|customer-stories)\/[A-Za-z0-9._/-]+\.(?:png|jpe?g|webp)$/i.test(path) && !path.split('/').includes('..'))
-  if (path === '/' || path === '/booking' || path === '/booking/' || path === '/robots.txt' || path === '/sitemap.xml' || path === '/api/customer-booking/track' || path === '/api/viewing-request' || path === '/api/csp-report' || path.startsWith('/monitoring') || PUBLIC_PAGES.includes(path.replace(/\/+$/, '')) || publicImage || /^\/reels\/reel-[1-8](?:\.mp4|-poster\.webp)$/i.test(path)) return NextResponse.next()
+  if (path === '/' || path === '/booking' || path === '/booking/' || path === '/robots.txt' || path === '/sitemap.xml' || path === '/api/customer-booking/track' || path === '/api/viewing-request' || path === '/api/csp-report' || path.startsWith('/monitoring') || path === '/journal' || path.startsWith('/journal/') || PUBLIC_PAGES.includes(path.replace(/\/+$/, '')) || publicImage || /^\/reels\/reel-[1-8](?:\.mp4|-poster\.webp)$/i.test(path)) return NextResponse.next()
   // The scheduled reminders (GitHub Actions) have no browser login. That route checks its own secret (CRON_SECRET) and nothing else is open.
   if (path.startsWith('/api/cron/')) return NextResponse.next()
   let res = NextResponse.next({ request: req })
