@@ -15,5 +15,5 @@ export const STUDIO_IMAGE = { src: '/studio-boutique-visit.jpg', alt: 'A visitor
 export const STUDIO_STEPS = [
   { title: 'Choose your look', detail: 'Explore our occasion wear.' },
   { title: 'Book your outfit', detail: 'Alterations for your perfect fit.' },
-  { title: 'Enjoy your event', detail: "We'll arrange collection after." },
+  { title: 'Enjoy your event', detail: 'Return your outfit to our studio after your event.' },
 ] as const
