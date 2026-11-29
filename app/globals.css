@@ -1271,7 +1271,7 @@ body:has(.customer-home)>header.top,body:has(.customer-home)>footer{display:none
 .ch-reviews-brides-head .ch-kicker{display:block;margin:0;color:var(--cw);font:700 12px/1.5 var(--font-inter),system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase}
 .ch-reviews-stories{margin:5px 0 0 auto;color:#7b1738;font:600 12px/1.4 var(--font-inter),system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
 .ch-reviews-stories:hover{text-decoration-thickness:2px}
-.ch-reviews-lookbook{margin:0 -4px -7px}
+.ch-reviews-lookbook{margin:0 -4px}
 .ch-rv-stars{color:#c8932f;letter-spacing:.08em;font-size:14px;line-height:1}
 .ch-reviews-arrows{display:flex;gap:8px}
 .ch-reviews-arrows button{width:38px;height:38px;display:grid;place-items:center;border:1px solid #e0cfc9;border-radius:50%;background:#fffdfa;color:var(--cw);cursor:pointer;transition:background .18s,color .18s}
@@ -1816,7 +1816,7 @@ body:has(.cs-page)>header.top,body:has(.cs-page)>footer{display:none}
 @media(max-width:560px){.adm .stg-stories-intro{align-items:stretch;flex-direction:column}.adm .stg-stories-actions{align-items:stretch;flex-direction:column}.adm .stg-stories-actions .btn{justify-content:center}.adm .stg-story-fields{grid-template-columns:1fr}.adm .stg-story-fields .stg-f:nth-child(2),.adm .stg-story-fields .stg-f:nth-child(3){grid-column:auto}.adm .stg-story-flags{display:grid;gap:11px}.adm .stg-story-save{align-items:stretch;flex-direction:column}.adm .stg-story-save .btn{width:100%}}
 
 /* The photo strip leads the combined brides-and-Google section without a second panel or title. */
-.cs-photo-strip-lookbook{padding-top:6px;padding-bottom:4px}
+.cs-photo-strip-lookbook{margin:0;padding:6px 4px 8px}
 .cs-photo-strip-lookbook .cs-photo-strip-photo{flex-basis:clamp(220px,calc((min(100vw, 1320px) - 56px)/4),315px);aspect-ratio:auto;overflow:visible;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;transform:none;transition:none}
 .cs-photo-strip-lookbook .cs-photo-strip-photo:hover,.cs-photo-strip-lookbook .cs-photo-strip-photo:focus-visible{transform:none;box-shadow:none}
 .cs-photo-strip-frame{display:block;overflow:hidden;aspect-ratio:4/5;border:1px solid #e6d8ce;border-radius:12px;background:#eee4de;box-shadow:0 4px 14px #3813210b}
