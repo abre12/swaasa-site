@@ -13,7 +13,7 @@ export default function JournalArticleBlocks({ blocks }: { blocks: JournalBlock[
         ? <th scope="row" key={cellIndex}>{cell}</th>
         : <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table>
     </div>
-    return <div className="jr-palettes" key={index} aria-label="Colour family ideas">
+    if (block.type === 'palette') return <div className="jr-palettes" key={index} aria-label="Colour family ideas">
       {block.rows.map(row => <section className="jr-palette" key={row.label}>
         <h3>{row.label}</h3><p>{row.prompt}</p>
         <ul>{row.colours.map(colour => <li key={colour.name}>
@@ -22,5 +22,6 @@ export default function JournalArticleBlocks({ blocks }: { blocks: JournalBlock[
         </li>)}</ul>
       </section>)}
     </div>
+    return null
   })}</div>
 }
