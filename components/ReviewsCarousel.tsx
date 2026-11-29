@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import Link from 'next/link'
 import type { GoogleReview } from '@/lib/reviews'
 import type { StoryPhoto } from '@/lib/customer-stories'
 import PhotoStrip from '@/app/customer-stories/PhotoStrip'
@@ -20,12 +21,15 @@ export default function ReviewsCarousel({ reviews, mapsUrl, lookbookPhotos = [] 
   const toggle = (id: string) => setOpen(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n })
 
   return <section className="ch-reviews" aria-labelledby="ch-reviews-title">
-    <p className="ch-kicker ch-reviews-kicker">LOVED BY OUR BRIDES</p>
+    <div className="ch-reviews-brides-head">
+      <h3 id="ch-reviews-title">Loved by our brides</h3>
+      <Link className="ch-reviews-stories" href="/customer-stories">Read our Customer Stories <span aria-hidden="true">↗</span></Link>
+    </div>
     {lookbookPhotos.length > 0 && <div className="ch-reviews-lookbook">
       <PhotoStrip photos={lookbookPhotos} captions variant="lookbook" />
     </div>}
-    <div className="ch-reviews-head ch-reviews-google-head">
-      <h3 id="ch-reviews-title">What customers say <em>on Google</em></h3>
+    <div className="ch-reviews-google-head">
+      <h4 className="ch-kicker">WHAT CUSTOMERS SAY ON GOOGLE</h4>
       {reviews.length > 1 && <div className="ch-reviews-arrows">
           <button type="button" onClick={() => step(-1)} aria-label="Previous reviews"><Chev d="m15 6-6 6 6 6" /></button>
           <button type="button" onClick={() => step(1)} aria-label="Next reviews"><Chev d="m9 6 6 6-6 6" /></button>
