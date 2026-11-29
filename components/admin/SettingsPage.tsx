@@ -28,7 +28,7 @@ const TABS = [
   { id: 'stories', label: 'Customer Stories', icon: 'camera', title: 'Customer stories', sub: 'Manage review cards, unnamed photos, swipeable customer albums, and their display order.' },
   { id: 'google-reviews', label: 'Google Reviews', icon: 'help', title: 'Google reviews', sub: 'Add, edit, publish, and arrange the review cards shown on your homepage.' },
   { id: 'lookbook', label: 'Curated Lookbook', icon: 'camera', title: 'Curated lookbook', sub: 'Choose the customer looks and dress descriptions in the homepage carousel.' },
-  { id: 'journal', label: 'Journal', icon: 'help', title: 'Journal', sub: 'Control whether the wedding guides appear on your public homepage.' },
+  { id: 'journal', label: 'Journal', icon: 'help', title: 'Journal', sub: 'Manage your wedding guides and choose whether the preview appears on your homepage.' },
 ] as const
 type TabId = typeof TABS[number]['id']
 

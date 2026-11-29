@@ -7,7 +7,8 @@ export type JournalPaletteRow = {
 export type JournalBlock =
   | { type: 'paragraph'; text: string }
   | { type: 'heading'; text: string }
-  | { type: 'bullets' | 'steps'; items: string[] }
+  | { type: 'bullets'; items: string[] }
+  | { type: 'steps'; items: string[] }
   | { type: 'table'; headings: string[]; rows: string[][] }
   | { type: 'palette'; rows: JournalPaletteRow[] }
 

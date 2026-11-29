@@ -1,14 +1,16 @@
 import type { MetadataRoute } from 'next'
 import { siteUrl } from '@/lib/site'
 import { guidePages } from '@/lib/seo-content'
-import { JOURNAL_ARTICLES } from '@/lib/journal'
+import { getPublicJournalArticles } from '@/lib/journal-content'
+export const dynamic = 'force-dynamic'
 // The public landing page and the public guide pages are listed (audit M2). The collection, dress pages, booking tracker, login and admin are private and are not in the sitemap;
 // robots.ts blocks them too. Add a page here only when it is meant to appear in Google. /pricing appears only once prices exist (lib/seo-content.ts).
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const articles = await getPublicJournalArticles()
   return [
     { url: `${siteUrl()}/`, changeFrequency: 'monthly', priority: 1 },
     ...guidePages().map(g => ({ url: `${siteUrl()}${g.path}`, changeFrequency: 'monthly' as const, priority: g.priority })),
     { url: `${siteUrl()}/journal`, changeFrequency: 'monthly', priority: 0.75 },
-    ...JOURNAL_ARTICLES.map(article => ({ url: `${siteUrl()}/journal/${article.slug}`, changeFrequency: 'monthly' as const, priority: 0.65 })),
+    ...articles.map(article => ({ url: `${siteUrl()}/journal/${article.slug}`, changeFrequency: 'monthly' as const, priority: 0.65 })),
   ]
 }

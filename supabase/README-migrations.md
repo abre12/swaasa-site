@@ -54,6 +54,7 @@ This list was checked by applying every script below, in this order, to an empty
 | 43 | `migration-v41-home-reviews-lookbook.sql` | Adds owner-managed Google review cards and the newest-first curated homepage lookbook, with captions and reorder controls | Additive; public visitors can read published entries and only the active owner can manage them |
 | 44 | `migration-v42-gallery-scroll-speeds.sql` | Adds independent loop-duration settings for the homepage lookbook and Customer Stories celebrations gallery | Additive; visitors can read the two speeds and only the active owner can update them |
 | 45 | `migration-v43-journal-homepage-visibility.sql` | Adds the owner-controlled setting to show or hide the Journal preview on the public homepage | Additive; reuses the public-read and owner-update policies on `site_home_content`; the `/journal` page remains public |
+| 46 | `migration-v44-journal-post-management.sql` | Adds owner-managed Journal posts and a public cover-image bucket with owner-only uploads | Additive; apply before editing or adding posts in Admin > Settings > Journal |
 
 There are no v23 or v24 files; those numbers were used for website-only versions.
 

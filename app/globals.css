@@ -1913,6 +1913,32 @@ body:has(.cs-page)>header.top,body:has(.cs-page)>footer{display:none}
 .adm .jr-admin-toggle input{width:20px;height:20px;flex:none;accent-color:var(--wine)}
 .adm .jr-admin-toggle span{display:grid;gap:2px}.adm .jr-admin-toggle b{color:var(--ink);font-size:14px}.adm .jr-admin-toggle small{color:var(--mut);font-size:12px;line-height:1.45}
 .adm .jr-admin-error{margin:0;padding:10px 12px;border:1px solid #f0c9c9;border-radius:9px;background:#fff3f3;color:#a32929;font-size:13px;line-height:1.45}
+.jr-admin-posts-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:24px 0 12px}
+.jr-admin-posts-head .stg-gh,.jr-admin-posts-head .stg-gd{margin:0}
+.jr-admin-post-list{display:grid;gap:8px}
+.jr-admin-post{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:13px;padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--card)}
+.jr-admin-post-thumb{overflow:hidden;width:76px;aspect-ratio:1.2;border-radius:7px;background:#eee5df}
+.jr-admin-post-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.jr-admin-post-meta{min-width:0}
+.jr-admin-post-meta .jr-eyebrow{margin:0 0 2px}
+.jr-admin-post-meta h4{overflow:hidden;margin:0;color:var(--ink);font:500 19px/1.1 var(--font-cormorant),Georgia,serif;text-overflow:ellipsis}
+.jr-admin-post-meta small{display:block;overflow:hidden;margin-top:4px;color:var(--mut);font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.jr-admin-editor{display:grid;gap:17px;margin-top:18px;padding:17px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
+.jr-admin-editor-head,.jr-admin-editor-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.jr-admin-editor-head .jr-eyebrow,.jr-admin-editor-head h4{margin:0}
+.jr-admin-editor-head h4{margin-top:3px;color:var(--ink);font:500 24px/1.1 var(--font-cormorant),Georgia,serif}
+.jr-admin-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.jr-admin-full{grid-column:1/-1}
+.jr-admin-slug{display:flex;align-items:center;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.jr-admin-slug>span{padding:0 0 0 10px;color:var(--mut);font-size:12px;white-space:nowrap}
+.jr-admin-slug input{min-width:0;border:0!important}
+.jr-admin-image-edit{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);align-items:start;gap:14px}
+.jr-admin-image-preview{display:grid;place-items:center;overflow:hidden;min-height:130px;aspect-ratio:1.25;border:1px solid var(--line);border-radius:9px;background:#f1e8e2;color:var(--mut);font-size:12px;text-align:center}
+.jr-admin-image-preview img{display:block;width:100%;height:100%;object-fit:cover}
+.jr-admin-image-fields{display:grid;gap:12px}
+.jr-admin-body-editor{min-height:250px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;line-height:1.55}
+.jr-admin-editor-actions>small{color:var(--mut);font-size:12px}
+@media(max-width:640px){.jr-admin-posts-head{align-items:flex-start;flex-direction:column}.jr-admin-post{grid-template-columns:58px minmax(0,1fr) auto;gap:9px}.jr-admin-post-thumb{width:58px}.jr-admin-post-meta h4{font-size:17px}.jr-admin-post .btn{padding:7px 8px;font-size:11px}.jr-admin-editor-grid{grid-template-columns:1fr}.jr-admin-full{grid-column:auto}.jr-admin-image-edit{grid-template-columns:110px minmax(0,1fr)}.jr-admin-image-preview{min-height:110px}.jr-admin-editor-actions{align-items:flex-start;flex-direction:column}}
 
 /* Owner settings for featured homepage reviews and the curated lookbook. */
 .adm .stg-feature-settings{display:grid;gap:15px;min-width:0}

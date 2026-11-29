@@ -3,21 +3,16 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import GuidePage from '@/components/GuidePage'
 import JournalArticleBlocks from '@/components/JournalArticleBlocks'
-import { JOURNAL_ARTICLES, getJournalArticle } from '@/lib/journal'
+import { getPublicJournalArticle } from '@/lib/journal-content'
 import { breadcrumbSchema } from '@/lib/seo-content'
 import { jsonLdString, shareMeta, SITE_NAME, siteUrl } from '@/lib/site'
 
 type RouteProps = { params: Promise<{ slug: string }> }
-
-export function generateStaticParams() {
-  return JOURNAL_ARTICLES.map(article => ({ slug: article.slug }))
-}
-
-export const dynamicParams = false
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {
   const { slug } = await params
-  const article = getJournalArticle(slug)
+  const article = await getPublicJournalArticle(slug)
   if (!article) return { title: `Journal guide | ${SITE_NAME}` }
   const path = `/journal/${article.slug}`
   return { title: `${article.title} | ${SITE_NAME}`, description: article.description, alternates: { canonical: path }, ...shareMeta(article.title, article.description, path) }
@@ -25,7 +20,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
 
 export default async function JournalArticlePage({ params }: RouteProps) {
   const { slug } = await params
-  const article = getJournalArticle(slug)
+  const article = await getPublicJournalArticle(slug)
   if (!article) notFound()
   const path = `/journal/${article.slug}`
   const structuredData = {

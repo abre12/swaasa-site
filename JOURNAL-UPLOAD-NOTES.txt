@@ -1,7 +1,7 @@
-﻿Swaasa Journal module — GitHub upload
+﻿Swaasa Journal updates — GitHub upload
 
-Extract these files into the root of the existing Swaasa site repository, preserving the included folder structure, then commit and push the changes to trigger your normal Vercel deployment.
+Extract the included files into the root of the existing Swaasa site repository, preserving the folder structure, then commit and push to trigger your normal Vercel deployment.
 
-Database step: before using Admin > Settings > Journal, apply supabase/migration-v43-journal-homepage-visibility.sql in Supabase. The SQL migration is included in this archive; it is not applied automatically by a website deployment.
+Supabase: if migration v43 has not already been applied, apply supabase/migration-v43-journal-homepage-visibility.sql first. Apply supabase/migration-v44-journal-post-management.sql to enable editing and adding posts and uploading cover images. Website deployment does not apply SQL migrations automatically.
 
-The homepage preview can be shown or hidden in Admin > Settings > Journal. The full /journal page remains public either way.
+Admin > Settings > Journal controls homepage visibility and manages the post title, category, summary, image, image description, opening paragraph, and article content. New posts appear on /journal and the homepage preview.
