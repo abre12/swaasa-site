@@ -100,9 +100,12 @@ export default async function Home() {
         <div className="rn-studio-img"><img src={STUDIO_IMAGE.src} alt={STUDIO_IMAGE.alt} loading="lazy" decoding="async" width={540} height={960} /></div>
         <div className="rn-studio-copy">
           <p className="ch-kicker">THE STUDIO</p>
-          <h2 id="rn-studio-title">Try it on, <em>in person.</em></h2>
-          <p>Personal guidance, fitting support and dates that suit your celebration.</p>
-          <ol className="rn-steps" aria-label="What happens next">{STUDIO_STEPS.map((t, i) => <li key={t}><span>{i + 1}</span>{t}</li>)}</ol>
+          <h2 id="rn-studio-title">Find a look you love, <em>in person.</em></h2>
+          <p>Get personal styling, fitting help and a visit time that works for you.</p>
+          <ol className="rn-steps" aria-label="What happens next">{STUDIO_STEPS.map((step, i) => <li key={step.title}>
+            <span aria-hidden="true">{i + 1}</span>
+            <div><b>{step.title}</b><small>{step.detail}</small></div>
+          </li>)}</ol>
           <div className="rn-actions"><a className="ch-button" href="#plan-a-visit">Plan a visit <span aria-hidden="true">↗</span></a></div>
         </div>
       </section>
