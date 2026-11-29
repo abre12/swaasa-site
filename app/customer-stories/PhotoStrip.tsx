@@ -5,10 +5,11 @@ import type { StoryPhoto } from '@/lib/customer-stories'
 
 type StripLayout = { copyCount: number; loopWidth: number }
 
-export default function PhotoStrip({ photos, captions = false, variant = 'stories' }: {
+export default function PhotoStrip({ photos, captions = false, variant = 'stories', durationSeconds = 64 }: {
   photos: StoryPhoto[]
   captions?: boolean
   variant?: 'stories' | 'lookbook'
+  durationSeconds?: number
 }) {
   const viewport = useRef<HTMLDivElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
@@ -23,6 +24,7 @@ export default function PhotoStrip({ photos, captions = false, variant = 'storie
   const [layout, setLayout] = useState<StripLayout>({ copyCount: 1, loopWidth: 0 })
   const activePhoto = activeIndex === null ? null : photos[activeIndex] ?? null
   const isOpen = activePhoto !== null
+  const loopDurationSeconds = Math.min(180, Math.max(30, durationSeconds))
 
   useEffect(() => {
     const node = viewport.current
@@ -118,7 +120,7 @@ export default function PhotoStrip({ photos, captions = false, variant = 'storie
   const moving = photos.length > 1 && layout.loopWidth > 0
   const trackStyle = {
     '--cs-loop-distance': `${-layout.loopWidth}px`,
-    '--cs-loop-duration': `${Math.max(48, layout.loopWidth / 20)}s`,
+    '--cs-loop-duration': `${loopDurationSeconds}s`,
   } as CSSProperties
   const regionLabel = variant === 'lookbook'
     ? 'Curated bridal lookbook. The photos move continuously from right to left. Hover or focus to pause; swipe or click to view larger.'

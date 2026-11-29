@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Ic } from './icons'
+import PhotoStripSpeedSetting from './PhotoStripSpeedSetting'
 
 const BUCKET = 'customer-story-images'
 const COLUMNS = 'id, customer_name, quote, image_urls, image_alts, storage_paths, sort_order, is_published, show_in_gallery'
@@ -295,6 +296,7 @@ export default function CustomerStoriesSettings({ ctx }: { ctx: any }) {
       <div className="stg-stories-intro"><div><h3 className="stg-gh" id="stg-gallery-title">Photo-only galleries</h3><p className="stg-gd">Use Add photo set here for images you want in the separate public gallery; photos attached to review cards stay with those cards to avoid duplication. Leave the album name blank for the auto-moving celebrations strip, or enter the same customer name on related sets to group them into a swipeable album. The strip starts moving once it has at least two unnamed photos. Drag the grip or use the arrows to change photo-set order. Use the arrows on a photo to reorder images within that set, then save it.</p></div>
         <div className="stg-stories-actions"><button className="btn alt sm" type="button" onClick={() => void saveOrder('gallery')} disabled={!orderDirty.gallery || busy !== null || orderSaving !== null}>{orderSaving === 'gallery' ? 'Saving order…' : 'Save order'}</button><button className="btn" type="button" onClick={addGallerySet} disabled={loading || busy !== null || orderSaving !== null}><Ic n="plus" s={17} /> Add photo set</button></div>
       </div>
+      <PhotoStripSpeedSetting ctx={ctx} column="customer_stories_gallery_seconds" label="A gallery of celebrations" defaultSeconds={64} />
       {loading ? <p className="mut" style={{ margin: 0 }}>Loading photo gallery…</p> : galleryItems.length === 0
         ? <div className="stg-stories-empty"><Ic n="camera" s={24} /><p>No photo-only sets yet. Add a set here; it will not appear as a story card.</p></div>
         : <div className="stg-stories-list">{galleryItems.map((item, index) => renderItem(item, 'gallery', index, galleryItems.length))}</div>}

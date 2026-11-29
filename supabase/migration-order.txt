@@ -45,3 +45,4 @@ migration-v38-customer-stories.sql
 migration-v39-homepage-look-caption.sql
 migration-v40-customer-stories-anon-read.sql
 migration-v41-home-reviews-lookbook.sql
+migration-v42-gallery-scroll-speeds.sql

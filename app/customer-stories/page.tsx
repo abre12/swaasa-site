@@ -3,6 +3,7 @@ import Link from 'next/link'
 import PhotoCarousel from './PhotoCarousel'
 import PhotoStrip from './PhotoStrip'
 import { getCustomerStories, type StoryPhoto } from '@/lib/customer-stories'
+import { getPhotoStripSpeeds } from '@/lib/photo-strip-settings'
 import { shareMeta } from '@/lib/site'
 
 const title = 'Customer Stories | Swaasa Wedding Rentals'
@@ -17,7 +18,7 @@ function quoteText(text: string) {
 }
 
 export default async function CustomerStoriesPage() {
-  const stories = await getCustomerStories()
+  const [stories, stripSpeeds] = await Promise.all([getCustomerStories(), getPhotoStripSpeeds()])
   const reviews = stories.filter(story => story.customerName.trim() && story.quote.trim())
   const gallerySets = stories.filter(story => story.showInGallery && !story.quote.trim())
   const stripPhotos = gallerySets.filter(story => !story.customerName.trim()).flatMap(story => story.photos)
@@ -61,7 +62,7 @@ export default async function CustomerStoriesPage() {
 
     <section className="cs-gallery" aria-labelledby="cs-gallery-title">
       <div className="cs-gallery-heading"><p className="cs-kicker">MOMENTS IN SWAASA</p><h2 id="cs-gallery-title">A gallery of celebrations</h2></div>
-      {stripPhotos.length > 0 ? <PhotoStrip photos={stripPhotos} /> : <p className="cs-gallery-empty">Photos from recent celebrations will appear here.</p>}
+      {stripPhotos.length > 0 ? <PhotoStrip photos={stripPhotos} durationSeconds={stripSpeeds.customerStoriesGallerySeconds} /> : <p className="cs-gallery-empty">Photos from recent celebrations will appear here.</p>}
     </section>
 
     {albums.length > 0 && <section className="cs-albums" aria-labelledby="cs-albums-title">

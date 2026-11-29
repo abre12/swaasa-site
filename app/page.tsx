@@ -8,6 +8,7 @@ import ViewingRequest from '@/components/ViewingRequest'
 import { INSTAGRAM_URL, REELS } from '@/lib/reels'
 import { getGoogleReviews } from '@/lib/reviews'
 import { getCuratedLookbook } from '@/lib/lookbook'
+import { getPhotoStripSpeeds } from '@/lib/photo-strip-settings'
 import { faqSchema, guidePages } from '@/lib/seo-content'
 import { getPublicFaqs } from '@/lib/faq-data'
 import { HERO_IMAGE, STUDIO_IMAGE, STUDIO_STEPS } from '@/lib/home-content'
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic'
 
 export default async function Home() {
-  const [google, faqs, lookTiles, lookCaption, lookbook] = await Promise.all([getGoogleReviews(), getPublicFaqs(), getHomepageLookTiles(), getHomepageLookCaption(), getCuratedLookbook()])
+  const [google, faqs, lookTiles, lookCaption, lookbook, stripSpeeds] = await Promise.all([getGoogleReviews(), getPublicFaqs(), getHomepageLookTiles(), getHomepageLookCaption(), getCuratedLookbook(), getPhotoStripSpeeds()])
   const phone = (process.env.STORE_PHONE || '').trim()
   const phoneHref = phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : ''
   const contactHref = phoneHref || INSTAGRAM_URL
@@ -109,7 +110,7 @@ export default async function Home() {
       <CustomerBookingTracker />
 
       <div className="rn-sec rn-reviews-section">
-        <ReviewsCarousel reviews={google.reviews} mapsUrl={google.mapsUrl} lookbookPhotos={lookbook.map(photo => ({ url: photo.url, alt: photo.caption, storagePath: photo.storagePath }))} />
+        <ReviewsCarousel reviews={google.reviews} mapsUrl={google.mapsUrl} lookbookPhotos={lookbook.map(photo => ({ url: photo.url, alt: photo.caption, storagePath: photo.storagePath }))} lookbookDurationSeconds={stripSpeeds.homepageLookbookSeconds} />
       </div>
 
       {faqs.length > 0 && <section className="rn-faq rn-sec" id="faqs" aria-labelledby="rn-faq-title">

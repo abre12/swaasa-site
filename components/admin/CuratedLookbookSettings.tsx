@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Ic } from './icons'
+import PhotoStripSpeedSetting from './PhotoStripSpeedSetting'
 
 const BUCKET = 'customer-story-images'
 const MAX_BYTES = 12 * 1024 * 1024
@@ -217,9 +218,10 @@ export default function CuratedLookbookSettings({ ctx }: { ctx: any }) {
   }
 
   return <div className="stg-feature-settings">
+    <PhotoStripSpeedSetting ctx={ctx} column="homepage_lookbook_seconds" label="Homepage lookbook" defaultSeconds={72} />
     {error && <p className="stg-feature-error" role="alert">{error}</p>}
     <div className="stg-feature-intro">
-      <div><h3 className="stg-gh">Curated homepage lookbook</h3><p className="stg-gd">Add individual portrait photos and a short dress description for each. The newest additions start first; drag the grip or use the arrows to set a different order, then save it. Photos appear in the gentle auto-moving strip under the Google reviews. Their review-card photos are kept separate.</p></div>
+      <div><h3 className="stg-gh">Curated homepage lookbook</h3><p className="stg-gd">Add individual portrait photos and a short dress description for each. The newest additions start first; drag the grip or use the arrows to set a different order, then save it. Photos appear in the gentle auto-moving strip above the Google review cards. Their review-card photos are kept separate.</p></div>
       <div className="stg-feature-actions"><button className="btn alt sm" type="button" onClick={() => void saveOrder()} disabled={!orderDirty || busy !== null || savingOrder}>{savingOrder ? 'Saving order…' : 'Save order'}</button><label className="btn stg-feature-upload">Add photos<input type="file" accept="image/png,image/jpeg,image/webp" multiple disabled={loading || busy !== null || savingOrder} onChange={event => { addPhotos(event.currentTarget.files); event.currentTarget.value = '' }} /></label></div>
     </div>
     {loading ? <p className="mut">Loading lookbook…</p> : items.length === 0

@@ -9,7 +9,7 @@ import PhotoStrip from '@/app/customer-stories/PhotoStrip'
 const Chev = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
 const Stars = ({ n = 5 }: { n?: number }) => <span className="ch-rv-stars" role="img" aria-label={`${n} out of 5 stars`}>{'★'.repeat(n)}{'☆'.repeat(5 - n)}</span>
 
-export default function ReviewsCarousel({ reviews, mapsUrl, lookbookPhotos = [] }: { reviews: GoogleReview[]; mapsUrl: string; lookbookPhotos?: StoryPhoto[] }) {
+export default function ReviewsCarousel({ reviews, mapsUrl, lookbookPhotos = [], lookbookDurationSeconds = 72 }: { reviews: GoogleReview[]; mapsUrl: string; lookbookPhotos?: StoryPhoto[]; lookbookDurationSeconds?: number }) {
   const track = useRef<HTMLUListElement>(null)
   const [open, setOpen] = useState<Set<string>>(() => new Set())
 
@@ -22,19 +22,12 @@ export default function ReviewsCarousel({ reviews, mapsUrl, lookbookPhotos = [] 
 
   return <section className="ch-reviews" aria-labelledby="ch-reviews-title">
     <div className="ch-reviews-brides-head">
-      <h3 id="ch-reviews-title">Loved by our brides</h3>
+      <h3 className="ch-kicker" id="ch-reviews-title">LOVED BY OUR BRIDES</h3>
       <Link className="ch-reviews-stories" href="/customer-stories">Read our Customer Stories <span aria-hidden="true">↗</span></Link>
     </div>
     {lookbookPhotos.length > 0 && <div className="ch-reviews-lookbook">
-      <PhotoStrip photos={lookbookPhotos} captions variant="lookbook" />
+      <PhotoStrip photos={lookbookPhotos} captions variant="lookbook" durationSeconds={lookbookDurationSeconds} />
     </div>}
-    <div className="ch-reviews-google-head">
-      <h4 className="ch-kicker">WHAT CUSTOMERS SAY ON GOOGLE</h4>
-      {reviews.length > 1 && <div className="ch-reviews-arrows">
-          <button type="button" onClick={() => step(-1)} aria-label="Previous reviews"><Chev d="m15 6-6 6 6 6" /></button>
-          <button type="button" onClick={() => step(1)} aria-label="Next reviews"><Chev d="m9 6 6 6-6 6" /></button>
-      </div>}
-    </div>
 
     {reviews.length > 0 ? <ul className="ch-reviews-track" ref={track} aria-label="Google reviews" tabIndex={0}>
       {reviews.map(r => {
@@ -57,6 +50,12 @@ export default function ReviewsCarousel({ reviews, mapsUrl, lookbookPhotos = [] 
       })}
     </ul> : <p className="ch-reviews-empty">Browse recent guest feedback and the latest rating on our Google listing.</p>}
 
-    <a className="ch-reviews-all" href={mapsUrl} target="_blank" rel="noopener noreferrer">See all reviews on Google <span aria-hidden="true">↗</span></a>
+    <div className="ch-reviews-footer">
+      <a className="ch-reviews-all" href={mapsUrl} target="_blank" rel="noopener noreferrer">See all reviews on Google <span aria-hidden="true">↗</span></a>
+      {reviews.length > 1 && <div className="ch-reviews-arrows">
+        <button type="button" onClick={() => step(-1)} aria-label="Previous reviews"><Chev d="m15 6-6 6 6 6" /></button>
+        <button type="button" onClick={() => step(1)} aria-label="Next reviews"><Chev d="m9 6 6 6-6 6" /></button>
+      </div>}
+    </div>
   </section>
 }
