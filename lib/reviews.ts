@@ -2,6 +2,7 @@
 // Review cards link to the business listing so visitors can read the full set on Google.
 
 import { MANUAL_REVIEWS } from './reviews-manual'
+import { supaServer } from './supabase/server'
 
 export type GoogleReview = { id: string; author: string; photo: string | null; text: string; stars: number; when: string; publishedAt: string | null; url: string | null }
 export type GoogleReviews = { reviews: GoogleReview[]; rating: number | null; total: number | null; mapsUrl: string }
@@ -78,8 +79,45 @@ async function fetchLive(): Promise<{ reviews: GoogleReview[]; rating: number | 
 }
 
 export async function getGoogleReviews(): Promise<GoogleReviews> {
-  const live = await fetchLive()
-  const manual = MANUAL_REVIEWS.map((review, index): GoogleReview => ({
+  const [live, manual] = await Promise.all([fetchLive(), getManagedReviews()])
+  const manualText = new Set(manual.map(review => review.text.toLowerCase().replace(/\s+/g, ' ').trim()))
+  const reviews = [
+    ...manual,
+    ...live.reviews.filter(review => !manualText.has(review.text.toLowerCase().replace(/\s+/g, ' ').trim())),
+  ]
+  return { reviews, rating: live.rating, total: live.total, mapsUrl: live.mapsUrl || GOOGLE_MAPS_LISTING }
+}
+
+async function getManagedReviews(): Promise<GoogleReview[]> {
+  try {
+    const sb = await supaServer()
+    const { data, error } = await sb.from('site_google_reviews')
+      .select('id, author, review_text, stars, when_label, review_url')
+      .eq('is_published', true)
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: false })
+    if (error) {
+      console.error('Could not load managed Google reviews:', error.message)
+      return bundledManualReviews()
+    }
+    return (data ?? []).map(row => ({
+      id: row.id,
+      author: row.author,
+      photo: null,
+      text: row.review_text,
+      stars: row.stars,
+      when: row.when_label || '',
+      publishedAt: null,
+      url: row.review_url || null,
+    }))
+  } catch (error) {
+    console.error('Could not load managed Google reviews:', error)
+    return bundledManualReviews()
+  }
+}
+
+function bundledManualReviews(): GoogleReview[] {
+  return MANUAL_REVIEWS.map((review, index): GoogleReview => ({
     id: `manual-${index + 1}`,
     author: review.author,
     photo: null,
@@ -89,10 +127,4 @@ export async function getGoogleReviews(): Promise<GoogleReviews> {
     publishedAt: null,
     url: review.url || null,
   }))
-  const manualText = new Set(manual.map(review => review.text.toLowerCase().replace(/\s+/g, ' ').trim()))
-  const reviews = [
-    ...manual,
-    ...live.reviews.filter(review => !manualText.has(review.text.toLowerCase().replace(/\s+/g, ' ').trim())),
-  ]
-  return { reviews, rating: live.rating, total: live.total, mapsUrl: live.mapsUrl || GOOGLE_MAPS_LISTING }
 }

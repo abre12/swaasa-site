@@ -50,3 +50,10 @@ Editable homepage caption:
 - Added Supabase migration v39 for public caption reading and owner-only updates. Apply it before deploying this version or saving the caption in admin.
 
 Replace the matching files in the existing Swaasa site project. The source has not been deployed to Vercel.
+
+Homepage Google reviews and curated lookbook:
+- Admin > Settings > Google Reviews manages the seven existing featured reviews and supports adding, editing, publishing, reordering, and deleting review cards.
+- Admin > Settings > Curated Lookbook manages separate portrait photos and dress descriptions; newest additions appear first, with drag and arrow controls for a saved custom order.
+- Published lookbook photos appear below the Google review cards in a warm cream strip with portrait crops, quiet captions, soft edge fades, and a slow right-to-left loop. It pauses on hover, keyboard focus, and photo tap; reduced-motion settings disable automatic movement. Selecting a photo opens a larger viewer with swipe, arrow-key, and on-screen arrow navigation.
+- The lookbook stays hidden until its first photo is published. Lookbook photos are managed separately from customer review-card photos.
+- Supabase migration v41 is included in this package and has been applied to the connected project. The source package itself has not been deployed to Vercel.

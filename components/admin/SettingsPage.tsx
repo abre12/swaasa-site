@@ -6,6 +6,8 @@ import MfaSetup from './MfaSetup'
 import FaqSettings from './FaqSettings'
 import HomeImagesSettings from './HomeImagesSettings'
 import CustomerStoriesSettings from './CustomerStoriesSettings'
+import GoogleReviewsSettings from './GoogleReviewsSettings'
+import CuratedLookbookSettings from './CuratedLookbookSettings'
 
 // The owner's Settings page: a list of topics on the left and one panel per topic on the right.
 // Every setting that used to sit in one long page is still here, grouped by what it controls.
@@ -23,6 +25,8 @@ const TABS = [
   { id: 'faqs', label: 'FAQs', icon: 'help', title: 'Public FAQs', sub: 'Manage the questions and answers shown on your website.' },
   { id: 'images', label: 'Home Images', icon: 'camera', title: 'Homepage category images', sub: 'Edit the Find your look caption and change, add or remove category images and cards.' },
   { id: 'stories', label: 'Customer Stories', icon: 'camera', title: 'Customer stories', sub: 'Manage review cards, unnamed photos, swipeable customer albums, and their display order.' },
+  { id: 'google-reviews', label: 'Google Reviews', icon: 'help', title: 'Google reviews', sub: 'Add, edit, publish, and arrange the review cards shown on your homepage.' },
+  { id: 'lookbook', label: 'Curated Lookbook', icon: 'camera', title: 'Curated lookbook', sub: 'Choose the customer looks and dress descriptions in the homepage carousel.' },
 ] as const
 type TabId = typeof TABS[number]['id']
 
@@ -143,6 +147,10 @@ export default function SettingsPage({ ctx, mfaRequired }: { ctx: any; mfaRequir
       {panel('images', <div className="stg-body"><HomeImagesSettings ctx={ctx} /></div>)}
 
       {panel('stories', <div className="stg-body"><CustomerStoriesSettings ctx={ctx} /></div>)}
+
+      {panel('google-reviews', <div className="stg-body"><GoogleReviewsSettings ctx={ctx} /></div>)}
+
+      {panel('lookbook', <div className="stg-body"><CuratedLookbookSettings ctx={ctx} /></div>)}
     </div>
   </div>
 }

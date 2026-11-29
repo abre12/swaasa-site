@@ -4,9 +4,11 @@ import ReelsCarousel from '@/components/ReelsCarousel'
 import CustomerBookingTracker from '@/components/CustomerBookingTracker'
 import BookingIdEntry from '@/components/BookingIdEntry'
 import ReviewsCarousel from '@/components/ReviewsCarousel'
+import PhotoStrip from '@/app/customer-stories/PhotoStrip'
 import ViewingRequest from '@/components/ViewingRequest'
 import { INSTAGRAM_URL, REELS } from '@/lib/reels'
 import { getGoogleReviews } from '@/lib/reviews'
+import { getCuratedLookbook } from '@/lib/lookbook'
 import { faqSchema, guidePages } from '@/lib/seo-content'
 import { getPublicFaqs } from '@/lib/faq-data'
 import { HERO_IMAGE, STUDIO_IMAGE, STUDIO_STEPS } from '@/lib/home-content'
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
 }
 
 export default async function Home() {
-  const [google, faqs, lookTiles, lookCaption] = await Promise.all([getGoogleReviews(), getPublicFaqs(), getHomepageLookTiles(), getHomepageLookCaption()])
+  const [google, faqs, lookTiles, lookCaption, lookbook] = await Promise.all([getGoogleReviews(), getPublicFaqs(), getHomepageLookTiles(), getHomepageLookCaption(), getCuratedLookbook()])
   const phone = (process.env.STORE_PHONE || '').trim()
   const phoneHref = phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : ''
   const contactHref = phoneHref || INSTAGRAM_URL
@@ -104,7 +106,14 @@ export default async function Home() {
 
       <CustomerBookingTracker />
 
-      <div className="rn-sec rn-reviews-section"><ReviewsCarousel reviews={google.reviews} mapsUrl={google.mapsUrl} /><p className="rn-stories-link"><Link href="/customer-stories">Read our Customer Stories <span aria-hidden="true">↗</span></Link></p></div>
+      <div className="rn-sec rn-reviews-section">
+        <ReviewsCarousel reviews={google.reviews} mapsUrl={google.mapsUrl} />
+        {lookbook.length > 0 && <section className="ch-lookbook" aria-labelledby="ch-lookbook-title">
+          <div className="ch-lookbook-heading"><h4 id="ch-lookbook-title">A curated lookbook</h4></div>
+          <PhotoStrip photos={lookbook.map(photo => ({ url: photo.url, alt: photo.caption, storagePath: photo.storagePath }))} captions variant="lookbook" />
+        </section>}
+        <p className="rn-stories-link"><Link href="/customer-stories">Read our Customer Stories <span aria-hidden="true">↗</span></Link></p>
+      </div>
 
       {faqs.length > 0 && <section className="rn-faq rn-sec" id="faqs" aria-labelledby="rn-faq-title">
         <div className="rn-faq-head">

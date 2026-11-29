@@ -1,11 +1,15 @@
 'use client'
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { StoryPhoto } from '@/lib/customer-stories'
 
 type StripLayout = { copyCount: number; loopWidth: number }
 
-export default function PhotoStrip({ photos }: { photos: StoryPhoto[] }) {
+export default function PhotoStrip({ photos, captions = false, variant = 'stories' }: {
+  photos: StoryPhoto[]
+  captions?: boolean
+  variant?: 'stories' | 'lookbook'
+}) {
   const viewport = useRef<HTMLDivElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
   const opener = useRef<HTMLButtonElement | null>(null)
@@ -13,9 +17,12 @@ export default function PhotoStrip({ photos }: { photos: StoryPhoto[] }) {
   const pointerActive = useRef(false)
   const keyboardFocused = useRef(false)
   const modalOpen = useRef(false)
+  const swipeStart = useRef<{ x: number; y: number } | null>(null)
   const [paused, setPaused] = useState(false)
-  const [activePhoto, setActivePhoto] = useState<StoryPhoto | null>(null)
+  const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [layout, setLayout] = useState<StripLayout>({ copyCount: 1, loopWidth: 0 })
+  const activePhoto = activeIndex === null ? null : photos[activeIndex] ?? null
+  const isOpen = activePhoto !== null
 
   useEffect(() => {
     const node = viewport.current
@@ -27,8 +34,6 @@ export default function PhotoStrip({ photos }: { photos: StoryPhoto[] }) {
       const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0
       const loopWidth = firstSet.getBoundingClientRect().width + gap
       if (loopWidth <= 0) return
-      // Keep several full sets on both sides of the viewport so the animation
-      // can travel one complete set and reset without exposing an empty edge.
       const copyCount = Math.max(6, 2 * Math.ceil(node.clientWidth / loopWidth) + 4)
       setLayout(current => current.copyCount === copyCount && Math.abs(current.loopWidth - loopWidth) < 1
         ? current
@@ -40,13 +45,11 @@ export default function PhotoStrip({ photos }: { photos: StoryPhoto[] }) {
     observer.observe(firstSet)
     measure()
     return () => observer.disconnect()
-  }, [photos.length])
+  }, [photos.length, captions, variant])
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const node = viewport.current
     if (!node || layout.copyCount < 2 || layout.loopWidth <= 0) return
-    // Begin in the middle of the repeated strip. Moving left then always has
-    // another identical set ready to enter the viewport.
     const frame = window.requestAnimationFrame(() => {
       node.scrollLeft = Math.floor(layout.copyCount / 2) * layout.loopWidth
     })
@@ -55,13 +58,17 @@ export default function PhotoStrip({ photos }: { photos: StoryPhoto[] }) {
 
   const closePhoto = useCallback(() => {
     modalOpen.current = false
-    setActivePhoto(null)
+    setActiveIndex(null)
     setPaused(pointerInside.current || pointerActive.current || keyboardFocused.current)
     window.requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }))
   }, [])
 
+  const movePhoto = useCallback((offset: -1 | 1) => {
+    setActiveIndex(index => index === null || photos.length < 2 ? index : (index + offset + photos.length) % photos.length)
+  }, [photos.length])
+
   useEffect(() => {
-    if (!activePhoto) return
+    if (!isOpen) return
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     closeButton.current?.focus()
@@ -69,6 +76,12 @@ export default function PhotoStrip({ photos }: { photos: StoryPhoto[] }) {
       if (event.key === 'Escape') {
         event.preventDefault()
         closePhoto()
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault()
+        movePhoto(-1)
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault()
+        movePhoto(1)
       }
     }
     window.addEventListener('keydown', onKeyDown)
@@ -76,13 +89,28 @@ export default function PhotoStrip({ photos }: { photos: StoryPhoto[] }) {
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', onKeyDown)
     }
-  }, [activePhoto, closePhoto])
+  }, [isOpen, closePhoto, movePhoto])
 
-  function openPhoto(photo: StoryPhoto, button: HTMLButtonElement) {
+  function openPhoto(index: number, button: HTMLButtonElement) {
     opener.current = button
     modalOpen.current = true
     setPaused(true)
-    setActivePhoto(photo)
+    setActiveIndex(index)
+  }
+
+  function swipeStartAt(event: React.TouchEvent) {
+    const touch = event.touches[0]
+    if (touch) swipeStart.current = { x: touch.clientX, y: touch.clientY }
+  }
+
+  function swipeEndAt(event: React.TouchEvent) {
+    const start = swipeStart.current
+    const touch = event.changedTouches[0]
+    swipeStart.current = null
+    if (!start || !touch) return
+    const dx = touch.clientX - start.x
+    const dy = touch.clientY - start.y
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) movePhoto(dx < 0 ? 1 : -1)
   }
 
   if (!photos.length) return null
@@ -92,13 +120,16 @@ export default function PhotoStrip({ photos }: { photos: StoryPhoto[] }) {
     '--cs-loop-distance': `${-layout.loopWidth}px`,
     '--cs-loop-duration': `${Math.max(24, layout.loopWidth / 38)}s`,
   } as CSSProperties
+  const regionLabel = variant === 'lookbook'
+    ? 'Curated bridal lookbook. The photos move continuously from right to left. Hover or focus to pause; swipe or click to view larger.'
+    : 'Customer celebration photos. The gallery moves continuously from right to left. Hover to pause and enlarge, click to view a larger photo, or swipe to browse.'
 
   return <>
     <div
-      className="cs-photo-strip"
+      className={`cs-photo-strip${variant === 'lookbook' ? ' cs-photo-strip-lookbook' : ''}`}
       ref={viewport}
       role="region"
-      aria-label="Customer celebration photos. The gallery moves continuously from right to left. Hover to pause and enlarge, click to view a larger photo, or swipe to browse."
+      aria-label={regionLabel}
       aria-roledescription="photo gallery"
       data-paused={paused}
       tabIndex={0}
@@ -137,7 +168,7 @@ export default function PhotoStrip({ photos }: { photos: StoryPhoto[] }) {
       }}
     >
       <div className="cs-photo-strip-track" data-moving={moving} style={trackStyle}>
-        {copies.map((copyIndex) => <div
+        {copies.map(copyIndex => <div
           className="cs-photo-strip-set"
           data-photo-set={copyIndex === 0 ? 'first' : undefined}
           key={`photo-set-${copyIndex}`}
@@ -149,16 +180,31 @@ export default function PhotoStrip({ photos }: { photos: StoryPhoto[] }) {
             key={`${photo.url}-strip-${copyIndex}-${index}`}
             aria-label={`View larger: ${photo.alt || 'customer celebration photo'}`}
             tabIndex={copyIndex === 0 ? undefined : -1}
-            onClick={event => openPhoto(photo, event.currentTarget)}
+            onClick={event => openPhoto(index, event.currentTarget)}
           >
-            <img src={photo.url} alt={copyIndex === 0 ? photo.alt : ''} loading={copyIndex < 3 ? 'eager' : 'lazy'} decoding="async" />
+            {captions ? <>
+              <span className="cs-photo-strip-frame"><img src={photo.url} alt={copyIndex === 0 ? photo.alt : ''} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" draggable={false} /></span>
+              <span className="cs-photo-strip-caption">{photo.alt}</span>
+            </> : <img src={photo.url} alt={copyIndex === 0 ? photo.alt : ''} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" draggable={false} />}
           </button>)}
         </div>)}
       </div>
     </div>
-    {activePhoto && <div className="cs-photo-lightbox" role="dialog" aria-modal="true" aria-label="Customer celebration photo" onClick={closePhoto}>
+    {activePhoto && <div
+      className="cs-photo-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Photo ${activeIndex! + 1} of ${photos.length}: ${activePhoto.alt}`}
+      onClick={closePhoto}
+      onTouchStart={swipeStartAt}
+      onTouchEnd={swipeEndAt}
+    >
       <button className="cs-photo-lightbox-close" type="button" ref={closeButton} onClick={closePhoto} aria-label="Close enlarged photo">×</button>
-      <img src={activePhoto.url} alt={activePhoto.alt} onClick={event => event.stopPropagation()} />
+      {photos.length > 1 && <>
+        <button className="cs-photo-lightbox-nav is-previous" type="button" onClick={event => { event.stopPropagation(); movePhoto(-1) }} aria-label="Previous photo">‹</button>
+        <button className="cs-photo-lightbox-nav is-next" type="button" onClick={event => { event.stopPropagation(); movePhoto(1) }} aria-label="Next photo">›</button>
+      </>}
+      <img src={activePhoto.url} alt={activePhoto.alt} onClick={event => event.stopPropagation()} draggable={false} />
       <p className="cs-photo-lightbox-caption">{activePhoto.alt}</p>
     </div>}
   </>

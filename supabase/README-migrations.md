@@ -6,7 +6,7 @@ This list was checked by applying every script below, in this order, to an empty
 
 | Situation | What to run |
 | --- | --- |
-| **Your live database today** (already has bookings) | Only the migrations it has not had yet. Apply **v26**, **v27** and **v28** as required by that release, **v29** when using its delivery chart, **v30** after deploying the signed-image website, **v31** before or after deploying the public booking tracker, **v32** (any time) so the tracker shows real preparation progress, **v33** for website enquiries, **v34** for reminder monitoring, **v35** for owner-managed FAQs, **v36** for homepage category images, **v37** for refreshed homepage image descriptions, **v38** for Customer Stories, and **v39** for the editable homepage caption. Never run `schema-current.sql` on it. |
+| **Your live database today** (already has bookings) | Only the migrations it has not had yet. Apply **v26**, **v27** and **v28** as required by that release, **v29** when using its delivery chart, **v30** after deploying the signed-image website, **v31** before or after deploying the public booking tracker, **v32** (any time) so the tracker shows real preparation progress, **v33** for website enquiries, **v34** for reminder monitoring, **v35** for owner-managed FAQs, **v36** for homepage category images, **v37** for refreshed homepage image descriptions, **v38** for Customer Stories, **v39** for the editable homepage caption, **v40** for public Customer Stories reads, and **v41** for homepage review and lookbook settings. Never run `schema-current.sql` on it. |
 | **A new project** (staging copy, rebuild) | Run `schema-current.sql` once, apply the storage policies in **v30**, **v36**, and **v38**, then create the owner. |
 
 ## The full order (for the record)
@@ -51,6 +51,7 @@ This list was checked by applying every script below, in this order, to an empty
 | 40 | `migration-v38-customer-stories.sql` | Adds editable customer stories, multi-photo swipeable reviews, a photo-only gallery, and owner-managed image uploads | Additive; apply before using Customer Stories settings |
 | 41 | `migration-v39-homepage-look-caption.sql` | Adds the owner-editable caption under the homepage category images | Additive; apply before editing the caption in Home Images settings |
 | 42 | `migration-v40-customer-stories-anon-read.sql` | Separates anonymous public reads from owner-only draft reads so the public gallery can load without executing the admin-only `is_owner()` function | Additive policy repair; public visitors can read published rows and owners retain unpublished access |
+| 43 | `migration-v41-home-reviews-lookbook.sql` | Adds owner-managed Google review cards and the newest-first curated homepage lookbook, with captions and reorder controls | Additive; public visitors can read published entries and only the active owner can manage them |
 
 There are no v23 or v24 files; those numbers were used for website-only versions.
 
