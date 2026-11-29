@@ -4,7 +4,6 @@ import ReelsCarousel from '@/components/ReelsCarousel'
 import CustomerBookingTracker from '@/components/CustomerBookingTracker'
 import BookingIdEntry from '@/components/BookingIdEntry'
 import ReviewsCarousel from '@/components/ReviewsCarousel'
-import PhotoStrip from '@/app/customer-stories/PhotoStrip'
 import ViewingRequest from '@/components/ViewingRequest'
 import { INSTAGRAM_URL, REELS } from '@/lib/reels'
 import { getGoogleReviews } from '@/lib/reviews'
@@ -110,10 +109,7 @@ export default async function Home() {
       <CustomerBookingTracker />
 
       <div className="rn-sec rn-reviews-section">
-        <ReviewsCarousel reviews={google.reviews} mapsUrl={google.mapsUrl} />
-        {lookbook.length > 0 && <section className="ch-lookbook" aria-label="Customer lookbook photos">
-          <PhotoStrip photos={lookbook.map(photo => ({ url: photo.url, alt: photo.caption, storagePath: photo.storagePath }))} captions variant="lookbook" />
-        </section>}
+        <ReviewsCarousel reviews={google.reviews} mapsUrl={google.mapsUrl} lookbookPhotos={lookbook.map(photo => ({ url: photo.url, alt: photo.caption, storagePath: photo.storagePath }))} />
         <p className="rn-stories-link"><Link href="/customer-stories">Read our Customer Stories <span aria-hidden="true">↗</span></Link></p>
       </div>
 

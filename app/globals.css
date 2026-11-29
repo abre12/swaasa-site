@@ -1270,6 +1270,9 @@ body:has(.customer-home)>header.top,body:has(.customer-home)>footer{display:none
 .ch-reviews-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
 .ch-reviews-head .ch-kicker{margin-bottom:10px}
 .ch-reviews-head h3{margin:0;color:#301522;font:500 clamp(26px,3vw,36px)/1.08 var(--font-cormorant),Georgia,serif}.ch-reviews-head h3 em{color:#8d3c54;font-weight:500}
+.ch-reviews-kicker{margin:0 0 8px}
+.ch-reviews-lookbook{margin:0 -4px}
+.ch-reviews-google-head{margin-top:17px;padding-top:17px;border-top:1px solid #eadfdb}
 .ch-reviews-side{display:flex;align-items:center;gap:18px;flex:none}
 .ch-reviews-score{display:flex;align-items:center;gap:8px;margin:0;flex-wrap:wrap}.ch-reviews-score b{color:#301522;font:600 26px/1 var(--font-cormorant),Georgia,serif}.ch-reviews-score small{color:#796b70;font-size:12px}
 .ch-rv-stars{color:#c8932f;letter-spacing:.08em;font-size:14px;line-height:1}
@@ -1806,10 +1809,7 @@ body:has(.cs-page)>header.top,body:has(.cs-page)>footer{display:none}
 @media(max-width:760px){.adm .stg-story-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.adm .stg-story-fields .stg-f:nth-child(2){grid-column:1/-1;grid-row:auto}.adm .stg-story-fields .stg-f:nth-child(3){grid-column:1/-1}}
 @media(max-width:560px){.adm .stg-stories-intro{align-items:stretch;flex-direction:column}.adm .stg-stories-actions{align-items:stretch;flex-direction:column}.adm .stg-stories-actions .btn{justify-content:center}.adm .stg-story-fields{grid-template-columns:1fr}.adm .stg-story-fields .stg-f:nth-child(2),.adm .stg-story-fields .stg-f:nth-child(3){grid-column:auto}.adm .stg-story-flags{display:grid;gap:11px}.adm .stg-story-save{align-items:stretch;flex-direction:column}.adm .stg-story-save .btn{width:100%}}
 
-/* Curated lookbook lives within the warm Google reviews section without adding another colour panel. */
-.ch-lookbook{margin-top:26px;padding-top:21px;border-top:1px solid #eadfdb}
-.ch-lookbook-heading{margin:0 0 5px 3px}
-.ch-lookbook-heading h4{margin:0;color:#301522;font:500 clamp(21px,2.2vw,26px)/1.15 var(--font-cormorant),Georgia,serif}
+/* The photo strip leads the combined brides-and-Google section without a second panel or title. */
 .cs-photo-strip-lookbook{padding-top:10px;padding-bottom:12px}
 .cs-photo-strip-lookbook .cs-photo-strip-photo{flex-basis:clamp(220px,calc((min(100vw, 1320px) - 56px)/4),315px);aspect-ratio:auto;overflow:visible;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;transform:none;transition:none}
 .cs-photo-strip-lookbook .cs-photo-strip-photo:hover,.cs-photo-strip-lookbook .cs-photo-strip-photo:focus-visible{transform:none;box-shadow:none}

@@ -2,11 +2,13 @@
 
 import { useRef, useState } from 'react'
 import type { GoogleReview } from '@/lib/reviews'
+import type { StoryPhoto } from '@/lib/customer-stories'
+import PhotoStrip from '@/app/customer-stories/PhotoStrip'
 
 const Chev = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
 const Stars = ({ n = 5 }: { n?: number }) => <span className="ch-rv-stars" role="img" aria-label={`${n} out of 5 stars`}>{'★'.repeat(n)}{'☆'.repeat(5 - n)}</span>
 
-export default function ReviewsCarousel({ reviews, mapsUrl }: { reviews: GoogleReview[]; mapsUrl: string }) {
+export default function ReviewsCarousel({ reviews, mapsUrl, lookbookPhotos = [] }: { reviews: GoogleReview[]; mapsUrl: string; lookbookPhotos?: StoryPhoto[] }) {
   const track = useRef<HTMLUListElement>(null)
   const [open, setOpen] = useState<Set<string>>(() => new Set())
 
@@ -18,11 +20,12 @@ export default function ReviewsCarousel({ reviews, mapsUrl }: { reviews: GoogleR
   const toggle = (id: string) => setOpen(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n })
 
   return <section className="ch-reviews" aria-labelledby="ch-reviews-title">
-    <div className="ch-reviews-head">
-      <div>
-        <p className="ch-kicker">LOVED BY OUR BRIDES</p>
-        <h3 id="ch-reviews-title">What customers say <em>on Google</em></h3>
-      </div>
+    <p className="ch-kicker ch-reviews-kicker">LOVED BY OUR BRIDES</p>
+    {lookbookPhotos.length > 0 && <div className="ch-reviews-lookbook">
+      <PhotoStrip photos={lookbookPhotos} captions variant="lookbook" />
+    </div>}
+    <div className="ch-reviews-head ch-reviews-google-head">
+      <h3 id="ch-reviews-title">What customers say <em>on Google</em></h3>
       {reviews.length > 1 && <div className="ch-reviews-arrows">
           <button type="button" onClick={() => step(-1)} aria-label="Previous reviews"><Chev d="m15 6-6 6 6 6" /></button>
           <button type="button" onClick={() => step(1)} aria-label="Next reviews"><Chev d="m9 6 6 6-6 6" /></button>
