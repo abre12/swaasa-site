@@ -4600,8 +4600,12 @@ grant select on table public.site_customer_stories to anon, authenticated;
 grant insert, update, delete on table public.site_customer_stories to authenticated;
 
 drop policy if exists site_customer_stories_public_read on public.site_customer_stories;
-create policy site_customer_stories_public_read on public.site_customer_stories
-  for select to anon, authenticated using (is_published or (select public.is_owner()));
+drop policy if exists site_customer_stories_anon_read on public.site_customer_stories;
+drop policy if exists site_customer_stories_authenticated_read on public.site_customer_stories;
+create policy site_customer_stories_anon_read on public.site_customer_stories
+  for select to anon using (is_published);
+create policy site_customer_stories_authenticated_read on public.site_customer_stories
+  for select to authenticated using (is_published or (select public.is_owner()));
 
 drop policy if exists site_customer_stories_owner_insert on public.site_customer_stories;
 create policy site_customer_stories_owner_insert on public.site_customer_stories

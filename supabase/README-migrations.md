@@ -50,6 +50,7 @@ This list was checked by applying every script below, in this order, to an empty
 | 39 | `migration-v37-homepage-category-photo-alt.sql` | Refreshes image descriptions for the bundled homepage category photos | Additive |
 | 40 | `migration-v38-customer-stories.sql` | Adds editable customer stories, multi-photo swipeable reviews, a photo-only gallery, and owner-managed image uploads | Additive; apply before using Customer Stories settings |
 | 41 | `migration-v39-homepage-look-caption.sql` | Adds the owner-editable caption under the homepage category images | Additive; apply before editing the caption in Home Images settings |
+| 42 | `migration-v40-customer-stories-anon-read.sql` | Separates anonymous public reads from owner-only draft reads so the public gallery can load without executing the admin-only `is_owner()` function | Additive policy repair; public visitors can read published rows and owners retain unpublished access |
 
 There are no v23 or v24 files; those numbers were used for website-only versions.
 
