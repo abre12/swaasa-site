@@ -36,8 +36,10 @@ export const metadata: Metadata = {
   ...shareMeta(HOME_TITLE, HOME_DESCRIPTION, '/'),
 }
 
-// Owner-managed public content should be fetched on each request rather than frozen at build time.
-export const dynamic = 'force-dynamic'
+// Owner-managed public content (reviews, FAQs, photos, journal) is read from Supabase and Google. Rebuilding the page for every visitor made each visit
+// wait on about five outside calls, so the finished page is kept and refreshed in the background at most every 5 minutes. A change made in the
+// staff settings can therefore take up to about 5 to 10 minutes to appear. Lower the number if that is too slow.
+export const revalidate = 300
 
 export default async function Home() {
   const [google, faqs, lookTiles, lookCaption, lookbook, stripSpeeds, showJournal] = await Promise.all([getGoogleReviews(), getPublicFaqs(), getHomepageLookTiles(), getHomepageLookCaption(), getCuratedLookbook(), getPhotoStripSpeeds(), getHomepageJournalVisibility()])
