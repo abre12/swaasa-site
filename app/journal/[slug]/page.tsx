@@ -42,7 +42,7 @@ export default async function JournalArticlePage({ params }: RouteProps) {
         <p className="ch-doc-lead">{article.lead}</p>
         <img className="jr-article-image" src={article.image} alt={article.imageAlt} width={1200} height={760} fetchPriority="high" />
         <JournalArticleBlocks blocks={article.blocks} />
-        <div className="jr-article-more"><p>Planning a visit to the Karamana studio?</p><Link href="/#plan-a-visit">Tell us about your occasion and preferred date ↗</Link></div>
+        <div className="jr-article-more"><p>Planning a visit to the Karamana studio?</p><Link href="/#experience">Get directions or request a call-back ↗</Link></div>
       </div>
     </GuidePage>
 }

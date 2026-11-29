@@ -22,7 +22,7 @@ export default async function JournalPage() {
     <div className="ch-shell">
       <header className="ch-nav">
         <Link className="ch-brand" href="/" aria-label="Swaasa Wedding Rentals home"><img src="/logo-mark.png" alt="" width={200} height={196} /><span><b>Swaasa</b><small>Wedding Rentals</small></span></Link>
-        <nav aria-label="Main navigation"><Link href="/">Home</Link><Link href="/customer-stories">Customer Stories</Link><Link className="ch-nav-cta" href="/#plan-a-visit">Plan a visit <span aria-hidden="true">↗</span></Link></nav>
+        <nav aria-label="Main navigation"><Link href="/">Home</Link><Link href="/customer-stories">Customer Stories</Link><Link className="ch-nav-cta" href="/#experience">Plan a visit <span aria-hidden="true">↗</span></Link></nav>
       </header>
       <nav className="ch-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true"> / </span><span aria-current="page">The Swaasa Journal</span></nav>
       <section className="jr-intro">
@@ -42,7 +42,7 @@ export default async function JournalPage() {
         </article>)}
         {!featured && <p>No journal posts are available at the moment.</p>}
       </section>
-      <section className="jr-visit-note"><div><h2>Try your look in person.</h2><p>Visit Swaasa Boutique in Karamana, Trivandrum, and talk through fit and dates.</p></div><Link className="ch-button" href="/#plan-a-visit">Plan a visit <span aria-hidden="true">↗</span></Link></section>
+      <section className="jr-visit-note"><div><h2>Try your look in person.</h2><p>Visit Swaasa Boutique in Karamana, Trivandrum, and talk through fit and dates.</p></div><Link className="ch-button" href="/#experience">Plan a visit <span aria-hidden="true">↗</span></Link></section>
       <footer className="ch-footer"><Link className="ch-brand" href="/" aria-label="Swaasa home"><img src="/logo-mark.png" alt="" width={200} height={196} /><span><b>Swaasa</b><small>Wedding Rentals</small></span></Link><span><Link href="/journal">Journal</Link> · <Link href="/customer-stories">Customer Stories</Link><br />Thoughtfully chosen for your celebrations · Thiruvananthapuram, Kerala</span><Link href="/">Home</Link></footer>
     </div>
     <Analytics />

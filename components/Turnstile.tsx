@@ -42,5 +42,5 @@ export default function Turnstile({ onToken, resetKey = 0 }: { onToken: (token: 
     if (widget.current && window.turnstile) { try { window.turnstile.reset(widget.current) } catch { /* ignore */ } }
   }, [resetKey])
   if (!TURNSTILE_SITE_KEY) return null
-  return <div ref={box} className="ch-viewing-wide" style={{ minHeight: 0 }} />
+  return <div ref={box} className="ch-callback-turnstile" style={{ minHeight: 0 }} />
 }

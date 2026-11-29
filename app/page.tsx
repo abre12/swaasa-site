@@ -28,6 +28,22 @@ function lookTileTone(title: string, index: number) {
   return ['bridal', 'reception', 'celebration', 'bridesmaids', 'occasion'][index % 5]
 }
 
+type StudioIconName = (typeof STUDIO_STEPS)[number]['icon']
+function StudioStepIcon({ name }: { name: StudioIconName }) {
+  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+  return <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" {...common}>
+    {name === 'hanger' ? <>
+      <path d="M24 10a4 4 0 1 1 4 4" /><path d="M28 14v2c0 1.6 1.1 2.1 2.4 2.9L43 28v3H5v-3l15.6-9.1C22 18.1 23 17.6 23 16" />
+    </> : name === 'book' ? <>
+      <rect x="8" y="8" width="32" height="32" rx="5" /><path d="m16 24 5.5 5.5L33 18" />
+    </> : name === 'dress' ? <>
+      <circle cx="24" cy="8" r="3" /><path d="M20 14h8l-2 8 8 17H14l8-17z" /><path d="M18 21h12" />
+    </> : <>
+      <path d="M11 6h20v36H11zM18 6v36" /><path d="M25 24h15m-6-6 6 6-6 6" />
+    </>}
+  </svg>
+}
+
 // Audit M2: canonical address, WhatsApp/Instagram/Facebook/X link preview, and (below) local-business structured data.
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -64,7 +80,7 @@ export default async function Home() {
           <a href="#looks">Looks</a>
           <Link className="ch-nav-stories" href="/customer-stories">Customer Stories</Link>
           <a href="#track-booking">Track a booking</a>
-          <a className="ch-nav-cta" href="#plan-a-visit">Plan a visit <span aria-hidden="true">↗</span></a>
+          <a className="ch-nav-cta" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Plan a visit <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
 
@@ -75,15 +91,15 @@ export default async function Home() {
           <p className="ch-kicker">BRIDAL &amp; OCCASION RENTALS · KARAMANA</p>
           <h1 id="rn-hero-title">Bridal lehengas &amp; gowns <em>to rent in Trivandrum.</em></h1>
           <p>Come in, try on, fit and rent.</p>
-          <div className="rn-actions"><a className="ch-button" href="#plan-a-visit">Plan a visit <span aria-hidden="true">↗</span></a><BookingIdEntry /></div>
+          <div className="rn-actions"><a className="ch-button" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Plan a visit <span aria-hidden="true">↗</span></a><BookingIdEntry /></div>
         </div>
       </section>
       <ul className="rn-promise" aria-label="What you can expect"><li>Personal guidance</li><li>Fitting and alteration support</li><li>Flexible rental dates</li></ul>
 
       <section className="rn-sec" id="looks" aria-labelledby="rn-looks-title">
-        <div className="rn-head"><h2 id="rn-looks-title">Find your <em>look</em></h2><a href="#plan-a-visit">Plan a visit</a></div>
+        <div className="rn-head"><h2 id="rn-looks-title">Find your <em>look</em></h2><a href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Plan a visit</a></div>
         {lookTiles.length > 0 && <ul className="rn-tiles">{lookTiles.map((t, i) => <li key={t.id}>
-          <a className="rn-tile" data-tone={lookTileTone(t.title, i)} href="#plan-a-visit" aria-label={`${t.title}: plan a visit`}>
+          <a className="rn-tile" data-tone={lookTileTone(t.title, i)} href="#experience" aria-label={`${t.title}: see how renting works`}>
             {t.img && <img src={t.img} alt={t.alt} loading="lazy" decoding="async" width={640} height={960} />}
             <span className="rn-tile-go" aria-hidden="true">↗</span>
             <span className="rn-tile-t"><b>{t.title}</b><small>{t.note}</small></span>
@@ -102,15 +118,18 @@ export default async function Home() {
           <p className="ch-kicker">THE STUDIO</p>
           <h2 id="rn-studio-title">Find a look you love, <em>in person.</em></h2>
           <p>Get personal styling, fitting help and a visit time that works for you.</p>
-          <ol className="rn-steps" aria-label="What happens next">{STUDIO_STEPS.map((step, i) => <li key={step.title}>
-            <span aria-hidden="true">{i + 1}</span>
-            <div><b>{step.title}</b><small>{step.detail}</small></div>
+          <ol className="rn-steps" aria-label="How renting works">{STUDIO_STEPS.map((step, i) => <li key={step.title}>
+            <span className="rn-step-icon"><StudioStepIcon name={step.icon} /></span>
+            <h3>{step.title}</h3>
+            <p>{step.detail}</p>
+            <span className="rn-step-number" aria-hidden="true">{i + 1}</span>
           </li>)}</ol>
-          <div className="rn-actions"><a className="ch-button" href="#plan-a-visit">Plan a visit <span aria-hidden="true">↗</span></a></div>
+          <div className="rn-actions rn-studio-actions">
+            <a className="ch-button" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Plan a visit <span aria-hidden="true">↗</span></a>
+            <ViewingRequest whatsapp={whatsapp} phoneHref={phoneHref || undefined} />
+          </div>
         </div>
       </section>
-
-      <ViewingRequest whatsapp={whatsapp} phoneHref={phoneHref || undefined} />
 
       <CustomerBookingTracker />
 
@@ -155,7 +174,7 @@ export default async function Home() {
     <nav className="rn-bar" aria-label="Quick actions">
       {phoneHref && <a href={phoneHref}>Call</a>}
       {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
-      <a className="rn-bar-main" href="#plan-a-visit">Plan a visit</a>
+      <a className="rn-bar-main" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Plan a visit</a>
     </nav>
     <Analytics />
   </main>
