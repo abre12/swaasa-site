@@ -111,8 +111,7 @@ export default async function Home() {
 
       <div className="rn-sec rn-reviews-section">
         <ReviewsCarousel reviews={google.reviews} mapsUrl={google.mapsUrl} />
-        {lookbook.length > 0 && <section className="ch-lookbook" aria-labelledby="ch-lookbook-title">
-          <div className="ch-lookbook-heading"><h4 id="ch-lookbook-title">A curated lookbook</h4></div>
+        {lookbook.length > 0 && <section className="ch-lookbook" aria-label="Customer lookbook photos">
           <PhotoStrip photos={lookbook.map(photo => ({ url: photo.url, alt: photo.caption, storagePath: photo.storagePath }))} captions variant="lookbook" />
         </section>}
         <p className="rn-stories-link"><Link href="/customer-stories">Read our Customer Stories <span aria-hidden="true">↗</span></Link></p>

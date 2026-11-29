@@ -118,7 +118,7 @@ export default function PhotoStrip({ photos, captions = false, variant = 'storie
   const moving = photos.length > 1 && layout.loopWidth > 0
   const trackStyle = {
     '--cs-loop-distance': `${-layout.loopWidth}px`,
-    '--cs-loop-duration': `${Math.max(24, layout.loopWidth / 38)}s`,
+    '--cs-loop-duration': `${Math.max(48, layout.loopWidth / 20)}s`,
   } as CSSProperties
   const regionLabel = variant === 'lookbook'
     ? 'Curated bridal lookbook. The photos move continuously from right to left. Hover or focus to pause; swipe or click to view larger.'
