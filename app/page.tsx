@@ -15,7 +15,7 @@ import { faqSchema, guidePages } from '@/lib/seo-content'
 import { getPublicFaqs } from '@/lib/faq-data'
 import { HERO_IMAGE, STUDIO_IMAGE, STUDIO_STEPS } from '@/lib/home-content'
 import { getHomepageLookCaption, getHomepageLookTiles } from '@/lib/category-data'
-import { HOME_DESCRIPTION, HOME_TITLE, MAPS_DIRECTIONS_URL, hoursText, jsonLdString, localBusinessGraph, shareMeta, whatsappHref } from '@/lib/site'
+import { HOME_DESCRIPTION, HOME_TITLE, MAPS_DIRECTIONS_URL, MAPS_PLACE_URL, hoursText, jsonLdString, localBusinessGraph, shareMeta, whatsappHref } from '@/lib/site'
 import type { Metadata } from 'next'
 
 function lookTileTone(title: string, index: number) {
@@ -107,7 +107,7 @@ export default async function Home() {
             <div><h3>{step.title}</h3><p>{step.detail}</p></div>
           </li>)}</ol>
           <div className="rn-actions rn-studio-actions">
-            <a className="ch-button" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Plan a visit <span aria-hidden="true">↗</span></a>
+            <a className="ch-button" href={MAPS_PLACE_URL} target="_blank" rel="noopener noreferrer">Plan a visit <span aria-hidden="true">↗</span></a>
             <ViewingRequest whatsapp={whatsapp} phoneHref={phoneHref || undefined} />
           </div>
         </div>

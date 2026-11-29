@@ -47,6 +47,7 @@ export const ADDRESS = {
 // Map pin of the boutique, supplied by the owner. Used for the structured data and for the "Get directions" link, so a customer lands on the exact door.
 export const GEO = { latitude: 8.481036937748145, longitude: 76.96942945344524 }
 export const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${GEO.latitude},${GEO.longitude}`
+export const MAPS_PLACE_URL = 'https://www.google.com/maps/place/SWAASA+Wedding+Rentals/@8.4810105,76.9687794,474m/data=!3m1!1e3!4m14!1m7!3m6!1s0x3b05bb3da2637689:0xd363eb716563564d!2sSWAASA+Wedding+Rentals!8m2!3d8.4810105!4d76.9694231!16s%2Fg%2F11yczlm_mb!3m5!1s0x3b05bb3da2637689:0xd363eb716563564d!8m2!3d8.4810105!4d76.9694231!16s%2Fg%2F11yczlm_mb'
 export const MAPS_PIN_URL = `https://www.google.com/maps/search/?api=1&query=${GEO.latitude},${GEO.longitude}`
 
 // Opening hours and price level. Hours are the owner's (every day, 10 am to 8 pm). The price range is still empty until the owner confirms it:
