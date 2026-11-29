@@ -100,7 +100,7 @@ export default async function Home() {
         <div className="rn-studio-img"><img src={STUDIO_IMAGE.src} alt={STUDIO_IMAGE.alt} loading="lazy" decoding="async" width={540} height={960} /></div>
         <div className="rn-studio-copy">
           <p className="ch-kicker">THE STUDIO</p>
-          <h2 id="rn-studio-title">Find a look you love, <em>in person.</em></h2>
+          <h2 id="rn-studio-title">Find a look you love, <em>fitted just for you.</em></h2>
           <p>Get personal styling, fitting help and a visit time that works for you.</p>
           <ol className="rn-steps" aria-label="How renting works">{STUDIO_STEPS.map((step, i) => <li key={step.title}>
             <span className="rn-step-number" aria-hidden="true">{i + 1}</span>

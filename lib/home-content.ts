@@ -13,7 +13,7 @@ export const LOOK_TILES: LookTile[] = [
 export const HERO_IMAGE = { src: '/home-hero-luxury.jpg', alt: 'Bride wearing an embroidered wine-red lehenga in a bridal boutique' }
 export const STUDIO_IMAGE = { src: '/studio-boutique-visit.jpg', alt: 'A visitor exploring colourful occasion wear at the Swaasa boutique' }
 export const STUDIO_STEPS = [
-  { title: 'Choose your look', detail: 'Explore our occasion wear.' },
-  { title: 'Book your outfit', detail: 'Alterations for your perfect fit.' },
-  { title: 'Enjoy your event', detail: 'Return your outfit to our studio after your event.' },
+  { title: 'Choose your look', detail: 'Browse our occasion wear and find the outfit you love.' },
+  { title: 'Book your outfit', detail: 'We will fit and alter it so it feels made for you.' },
+  { title: 'Enjoy your event', detail: 'Wear it with confidence, then simply return it to our studio.' },
 ] as const
