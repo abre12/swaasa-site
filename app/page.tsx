@@ -28,22 +28,6 @@ function lookTileTone(title: string, index: number) {
   return ['bridal', 'reception', 'celebration', 'bridesmaids', 'occasion'][index % 5]
 }
 
-type StudioIconName = (typeof STUDIO_STEPS)[number]['icon']
-function StudioStepIcon({ name }: { name: StudioIconName }) {
-  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
-  return <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" {...common}>
-    {name === 'hanger' ? <>
-      <path d="M24 10a4 4 0 1 1 4 4" /><path d="M28 14v2c0 1.6 1.1 2.1 2.4 2.9L43 28v3H5v-3l15.6-9.1C22 18.1 23 17.6 23 16" />
-    </> : name === 'book' ? <>
-      <rect x="8" y="8" width="32" height="32" rx="5" /><path d="m16 24 5.5 5.5L33 18" />
-    </> : name === 'dress' ? <>
-      <circle cx="24" cy="8" r="3" /><path d="M20 14h8l-2 8 8 17H14l8-17z" /><path d="M18 21h12" />
-    </> : <>
-      <path d="M11 6h20v36H11zM18 6v36" /><path d="M25 24h15m-6-6 6 6-6 6" />
-    </>}
-  </svg>
-}
-
 // Audit M2: canonical address, WhatsApp/Instagram/Facebook/X link preview, and (below) local-business structured data.
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -119,10 +103,8 @@ export default async function Home() {
           <h2 id="rn-studio-title">Find a look you love, <em>in person.</em></h2>
           <p>Get personal styling, fitting help and a visit time that works for you.</p>
           <ol className="rn-steps" aria-label="How renting works">{STUDIO_STEPS.map((step, i) => <li key={step.title}>
-            <span className="rn-step-icon"><StudioStepIcon name={step.icon} /></span>
-            <h3>{step.title}</h3>
-            <p>{step.detail}</p>
             <span className="rn-step-number" aria-hidden="true">{i + 1}</span>
+            <div><h3>{step.title}</h3><p>{step.detail}</p></div>
           </li>)}</ol>
           <div className="rn-actions rn-studio-actions">
             <a className="ch-button" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Plan a visit <span aria-hidden="true">↗</span></a>
