@@ -4,4 +4,4 @@ Extract the included files into the root of the existing Swaasa site repository,
 
 Supabase: if migration v43 has not already been applied, apply supabase/migration-v43-journal-homepage-visibility.sql first. Apply supabase/migration-v44-journal-post-management.sql to enable editing and adding posts and uploading cover images. Website deployment does not apply SQL migrations automatically.
 
-Admin > Settings > Journal controls homepage visibility and manages the post title, category, summary, image, image description, opening paragraph, and article content. New posts appear on /journal and the homepage preview.
+Admin > Settings > Journal controls homepage visibility and manages post copy and cover images. The homepage preview shows “Read More” on article cards and “View All” above them.
