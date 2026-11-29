@@ -14,6 +14,6 @@ export const HERO_IMAGE = { src: '/home-hero-luxury.jpg', alt: 'Bride wearing an
 export const STUDIO_IMAGE = { src: '/studio-boutique-visit.jpg', alt: 'A visitor exploring colourful occasion wear at the Swaasa boutique' }
 export const STUDIO_STEPS = [
   { title: 'Tell us your occasion', detail: "We'll guide you to the right looks." },
-  { title: 'Pick a time that suits you', detail: 'Choose a visit date that works.' },
-  { title: 'Try your favourites', detail: 'Get help finding your perfect fit.' },
+  { title: 'Choose a visit time', detail: 'Pick a day that works.' },
+  { title: 'Try your favourites', detail: 'Alterations for the perfect fit.' },
 ]
