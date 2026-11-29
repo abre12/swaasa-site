@@ -2,7 +2,7 @@
 // Review cards link to the business listing so visitors can read the full set on Google.
 
 import { MANUAL_REVIEWS } from './reviews-manual'
-import { supaServer } from './supabase/server'
+import { supaPublicServer } from './supabase/public-server'
 
 export type GoogleReview = { id: string; author: string; photo: string | null; text: string; stars: number; when: string; publishedAt: string | null; url: string | null }
 export type GoogleReviews = { reviews: GoogleReview[]; rating: number | null; total: number | null; mapsUrl: string }
@@ -90,7 +90,7 @@ export async function getGoogleReviews(): Promise<GoogleReviews> {
 
 async function getManagedReviews(): Promise<GoogleReview[]> {
   try {
-    const sb = await supaServer()
+    const sb = supaPublicServer()
     const { data, error } = await sb.from('site_google_reviews')
       .select('id, author, review_text, stars, when_label, review_url')
       .eq('is_published', true)

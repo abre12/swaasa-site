@@ -1,5 +1,5 @@
 import { LOOK_TILES, type LookTile } from '@/lib/home-content'
-import { supaServer } from '@/lib/supabase/server'
+import { supaPublicServer } from '@/lib/supabase/public-server'
 
 export type HomepageLookTile = LookTile & { id: string }
 
@@ -8,7 +8,7 @@ export const DEFAULT_LOOK_CAPTION = 'Wedding lehengas, gowns, luxury salwars, sa
 /** Read the owner-managed line below the homepage category cards. */
 export async function getHomepageLookCaption(): Promise<string> {
   try {
-    const sb = await supaServer()
+    const sb = supaPublicServer()
     const { data, error } = await sb
       .from('site_home_content')
       .select('look_caption')
@@ -25,7 +25,7 @@ export async function getHomepageLookCaption(): Promise<string> {
 /** Read the owner-managed homepage category cards, preserving the bundled images until the migration is present. */
 export async function getHomepageLookTiles(): Promise<HomepageLookTile[]> {
   try {
-    const sb = await supaServer()
+    const sb = supaPublicServer()
     const { data, error } = await sb
       .from('site_category_tiles')
       .select('id, title, note, alt_text, image_url, sort_order')

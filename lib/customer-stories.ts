@@ -1,4 +1,4 @@
-import { supaServer } from '@/lib/supabase/server'
+import { supaPublicServer } from '@/lib/supabase/public-server'
 
 export type StoryPhoto = { url: string; alt: string; storagePath: string | null }
 export type CustomerStory = {
@@ -75,7 +75,7 @@ const bundledStories: CustomerStory[] = [
 /** Public stories are editable by the owner; bundled entries keep the page present before migration v38 is applied. */
 export async function getCustomerStories(): Promise<CustomerStory[]> {
   try {
-    const sb = await supaServer()
+    const sb = supaPublicServer()
     const { data, error } = await sb.from('site_customer_stories')
       .select('id, customer_name, quote, image_urls, image_alts, storage_paths, sort_order, show_in_gallery')
       .eq('is_published', true).order('sort_order', { ascending: true }).order('created_at', { ascending: false })

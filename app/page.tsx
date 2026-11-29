@@ -34,6 +34,9 @@ export const metadata: Metadata = {
   ...shareMeta(HOME_TITLE, HOME_DESCRIPTION, '/'),
 }
 
+// Owner-managed public content should be fetched on each request rather than frozen at build time.
+export const dynamic = 'force-dynamic'
+
 export default async function Home() {
   const [google, faqs, lookTiles, lookCaption, lookbook] = await Promise.all([getGoogleReviews(), getPublicFaqs(), getHomepageLookTiles(), getHomepageLookCaption(), getCuratedLookbook()])
   const phone = (process.env.STORE_PHONE || '').trim()
