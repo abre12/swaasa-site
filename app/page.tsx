@@ -15,7 +15,7 @@ import { faqSchema, guidePages } from '@/lib/seo-content'
 import { getPublicFaqs } from '@/lib/faq-data'
 import { HERO_IMAGE, STUDIO_IMAGE, STUDIO_STEPS } from '@/lib/home-content'
 import { getHomepageLookCaption, getHomepageLookTiles } from '@/lib/category-data'
-import { HOME_DESCRIPTION, HOME_TITLE, MAPS_DIRECTIONS_URL, MAPS_PLACE_URL, hoursText, jsonLdString, localBusinessGraph, shareMeta, whatsappHref } from '@/lib/site'
+import { HOME_DESCRIPTION, HOME_TITLE, MAPS_PLACE_URL, hoursText, jsonLdString, localBusinessGraph, shareMeta, whatsappHref } from '@/lib/site'
 import type { Metadata } from 'next'
 
 function lookTileTone(title: string, index: number) {
@@ -66,7 +66,7 @@ export default async function Home() {
           <a href="#looks">Looks</a>
           <Link className="ch-nav-stories" href="/customer-stories">Customer Stories</Link>
           <a href="#track-booking">Track a booking</a>
-          <a className="ch-nav-cta" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Plan a visit <span aria-hidden="true">↗</span></a>
+          <a className="ch-nav-cta" href={MAPS_PLACE_URL} target="_blank" rel="noopener noreferrer">Plan a visit <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
 
@@ -77,13 +77,13 @@ export default async function Home() {
           <p className="ch-kicker">BRIDAL &amp; OCCASION RENTALS · KARAMANA</p>
           <h1 id="rn-hero-title">Bridal lehengas &amp; gowns <em>to rent in Trivandrum.</em></h1>
           <p>Come in, try on, fit and rent.</p>
-          <div className="rn-actions"><a className="ch-button" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Plan a visit <span aria-hidden="true">↗</span></a><BookingIdEntry /></div>
+          <div className="rn-actions"><a className="ch-button" href={MAPS_PLACE_URL} target="_blank" rel="noopener noreferrer">Plan a visit <span aria-hidden="true">↗</span></a><BookingIdEntry /></div>
         </div>
       </section>
       <ul className="rn-promise" aria-label="What you can expect"><li>Personal guidance</li><li>Fitting and alteration support</li><li>Flexible rental dates</li></ul>
 
       <section className="rn-sec" id="looks" aria-labelledby="rn-looks-title">
-        <div className="rn-head"><h2 id="rn-looks-title">Find your <em>look</em></h2><a href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Plan a visit</a></div>
+        <div className="rn-head"><h2 id="rn-looks-title">Find your <em>look</em></h2><a href={MAPS_PLACE_URL} target="_blank" rel="noopener noreferrer">Plan a visit</a></div>
         {lookTiles.length > 0 && <ul className="rn-tiles">{lookTiles.map((t, i) => <li key={t.id}>
           <a className="rn-tile" data-tone={lookTileTone(t.title, i)} href="#experience" aria-label={`${t.title}: see how renting works`}>
             {t.img && <img src={t.img} alt={t.alt} loading="lazy" decoding="async" width={320} height={320} />}
@@ -142,7 +142,7 @@ export default async function Home() {
 
       <section className="ch-offer-contact rn-visit" id="visit" aria-label="Visit our studio">
         <div><p className="ch-kicker">VISIT OUR STUDIO</p><address><b>SWAASA Boutique</b><span>2nd Floor, opposite India Post</span><span>Karamana, Thiruvananthapuram, Kerala 695002</span>{hours && <span>{hours}</span>}</address></div>
-        <div className="ch-offer-actions"><a className="ch-directions" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+        <div className="ch-offer-actions"><a className="ch-directions" href={MAPS_PLACE_URL} target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
           {whatsapp && <a className="ch-button" href={whatsapp} target="_blank" rel="noopener noreferrer">Message us on WhatsApp<span aria-hidden="true">↗</span></a>}
           <a className="ch-button" href={contactHref} target={phoneHref ? undefined : '_blank'} rel={phoneHref ? undefined : 'noopener noreferrer'}>{contactLabel}<span aria-hidden="true">↗</span></a>
           {!phoneHref && <a className="ch-offer-social" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Message us on Instagram</a>}
@@ -158,7 +158,7 @@ export default async function Home() {
     <nav className="rn-bar" aria-label="Quick actions">
       {phoneHref && <a href={phoneHref}>Call</a>}
       {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
-      <a className="rn-bar-main" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Plan a visit</a>
+      <a className="rn-bar-main" href={MAPS_PLACE_URL} target="_blank" rel="noopener noreferrer">Plan a visit</a>
     </nav>
     <Analytics />
   </main>

@@ -4,7 +4,7 @@ import PhotoCarousel from './PhotoCarousel'
 import PhotoStrip from './PhotoStrip'
 import { getCustomerStories, type StoryPhoto } from '@/lib/customer-stories'
 import { getPhotoStripSpeeds } from '@/lib/photo-strip-settings'
-import { shareMeta } from '@/lib/site'
+import { MAPS_PLACE_URL, shareMeta } from '@/lib/site'
 
 const title = 'Customer Stories | Swaasa Wedding Rentals'
 const description = 'Read customer stories and see real celebration photos from Swaasa Wedding Rentals in Trivandrum.'
@@ -36,7 +36,7 @@ export default async function CustomerStoriesPage() {
   return <main className="cs-page">
     <header className="cs-nav">
       <Link className="cs-brand" href="/" aria-label="Swaasa home"><img src="/logo-mark.png" alt="" /><span><b>Swaasa</b><small>Wedding Rentals</small></span></Link>
-      <nav aria-label="Customer stories navigation"><Link href="/">Home</Link><Link href="/#looks">Find your look</Link><Link className="cs-nav-cta" href="/#experience">Plan a visit <span aria-hidden="true">↗</span></Link></nav>
+      <nav aria-label="Customer stories navigation"><Link href="/">Home</Link><Link href="/#looks">Find your look</Link><a className="cs-nav-cta" href={MAPS_PLACE_URL} target="_blank" rel="noopener noreferrer">Plan a visit <span aria-hidden="true">↗</span></a></nav>
     </header>
     <section className="cs-intro" aria-labelledby="cs-title">
       <p className="cs-kicker">SWAASA · TRIVANDRUM</p>
@@ -73,6 +73,6 @@ export default async function CustomerStoriesPage() {
         </article>)}</div>
     </section>}
 
-    <footer className="cs-footer"><Link href="/">← Back to Swaasa</Link><span>Thoughtfully chosen for your celebrations · Thiruvananthapuram, Kerala</span><Link href="/#experience">Plan a visit ↗</Link></footer>
+    <footer className="cs-footer"><Link href="/">← Back to Swaasa</Link><span>Thoughtfully chosen for your celebrations · Thiruvananthapuram, Kerala</span><a href={MAPS_PLACE_URL} target="_blank" rel="noopener noreferrer">Plan a visit ↗</a></footer>
   </main>
 }

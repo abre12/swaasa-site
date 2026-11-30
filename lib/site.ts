@@ -44,11 +44,11 @@ export const ADDRESS = {
   addressCountry: 'IN',
 }
 
-// Map pin of the boutique, supplied by the owner. Used for the structured data and for the "Get directions" link, so a customer lands on the exact door.
+// Map position of the boutique, supplied by the owner. Used for the structured data (geo).
 export const GEO = { latitude: 8.481036937748145, longitude: 76.96942945344524 }
-export const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${GEO.latitude},${GEO.longitude}`
-export const MAPS_PLACE_URL = 'https://www.google.com/maps/place/SWAASA+Wedding+Rentals/@8.4810105,76.9687794,474m/data=!3m1!1e3!4m14!1m7!3m6!1s0x3b05bb3da2637689:0xd363eb716563564d!2sSWAASA+Wedding+Rentals!8m2!3d8.4810105!4d76.9694231!16s%2Fg%2F11yczlm_mb!3m5!1s0x3b05bb3da2637689:0xd363eb716563564d!8m2!3d8.4810105!4d76.9694231!16s%2Fg%2F11yczlm_mb'
-export const MAPS_PIN_URL = `https://www.google.com/maps/search/?api=1&query=${GEO.latitude},${GEO.longitude}`
+// The boutique's own Google Maps listing, supplied by the owner. Every "Plan a visit" and "Get directions" link goes here, so a customer lands on
+// SWAASA Wedding Rentals itself (name, photos, reviews, the Directions button) and never on a bare pin that Google may match to a neighbour.
+export const MAPS_PLACE_URL = 'https://www.google.com/maps/place/SWAASA+Wedding+Rentals/@8.4810105,76.9668428,1383m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3b05bb3da2637689:0xd363eb716563564d!8m2!3d8.4810105!4d76.9694231!16s%2Fg%2F11yczlm_mb?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D'
 
 // Opening hours and price level. Hours are the owner's (every day, 10 am to 8 pm). The price range is still empty until the owner confirms it:
 // nothing is published (in the page or in Google's data) while a value is empty.
@@ -110,7 +110,7 @@ export function localBusinessGraph(phone?: string | null, extra: { hours?: Openi
         image: `${base}${OG_IMAGE.url}`, logo: `${base}/icon-512.png`,
         ...(telephone ? { telephone } : {}),
         address: { '@type': 'PostalAddress', ...ADDRESS },
-        geo: { '@type': 'GeoCoordinates', ...GEO }, hasMap: MAPS_PIN_URL,
+        geo: { '@type': 'GeoCoordinates', ...GEO }, hasMap: MAPS_PLACE_URL,
         ...(hours.length ? { openingHoursSpecification: hours.map(h => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })) } : {}),
         ...(priceRange ? { priceRange } : {}),
         areaServed: { '@type': 'City', name: 'Thiruvananthapuram', alternateName: 'Trivandrum' },
