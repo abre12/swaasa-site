@@ -46,31 +46,40 @@ describe('CustomerBookingTracker', () => {
   })
 })
 
-describe('ViewingRequest', () => {
-  it('sends a viewing request and thanks the visitor by first name', async () => {
-    fetchMock.mockResolvedValue(reply(200, { ok: true }))
-    const user = userEvent.setup(); render(<ViewingRequest />)
-    await user.type(screen.getByLabelText(/Your name/), 'Anjali Nair'); await user.type(screen.getByLabelText(/Mobile number/), '98765 43210')
-    await user.click(screen.getByRole('button', { name: 'Request a visit' }))
-    expect(await screen.findByText(/Thank you, Anjali/)).toBeTruthy()
-    expect(sentBody()).toMatchObject({ kind: 'viewing', name: 'Anjali Nair', phone: '98765 43210', website: '' })   // the hidden bot-trap field is sent empty
-  })
-  it('can ask for a call instead, and then sends no visit date', async () => {
-    fetchMock.mockResolvedValue(reply(200, { ok: true }))
-    const user = userEvent.setup(); render(<ViewingRequest />)
-    await user.click(screen.getByRole('radio', { name: /call/i }))
-    await user.type(screen.getByLabelText(/Your name/), 'Anjali'); await user.type(screen.getByLabelText(/Mobile number/), '9876543210')
+describe('ViewingRequest (call-back pop-up)', () => {
+  const fillAndSend = async (user: ReturnType<typeof userEvent.setup>, name = 'Anjali Nair', phone = '98765 43210') => {
+    await user.click(screen.getByRole('button', { name: 'Call me back' }))
+    await user.type(screen.getByLabelText(/Your name/), name); await user.type(screen.getByLabelText(/Mobile number/), phone)
     await user.click(screen.getByRole('button', { name: 'Request a call' }))
-    await screen.findByText(/We will call/); expect(sentBody()).toMatchObject({ kind: 'callback', visitDate: '' })
+  }
+  it('opens from the button, sends name and number, and thanks the visitor by first name', async () => {
+    fetchMock.mockResolvedValue(reply(200, { ok: true }))
+    const user = userEvent.setup(); render(<ViewingRequest />)
+    expect(screen.queryByRole('dialog')).toBeNull()
+    await fillAndSend(user)
+    expect(await screen.findByText(/Thank you, Anjali/)).toBeTruthy()
+    expect(sentBody()).toMatchObject({ kind: 'callback', name: 'Anjali Nair', phone: '98765 43210', website: '' })   // the hidden bot-trap field goes empty
   })
-  it('shows the server\'s reason, and a friendly line when the connection fails', async () => {
+  it('offers a call or WhatsApp link after the request is sent, when a number is configured', async () => {
+    fetchMock.mockResolvedValue(reply(200, { ok: true }))
+    const user = userEvent.setup(); render(<ViewingRequest whatsapp="https://wa.me/919876543210" phoneHref="tel:9876543210" />)
+    await fillAndSend(user)
+    await screen.findByText(/Thank you, Anjali/)
+    expect(screen.getByRole('link', { name: 'Call us' }).getAttribute('href')).toBe('tel:9876543210')
+    expect(screen.getByRole('link', { name: 'WhatsApp us' }).getAttribute('href')).toBe('https://wa.me/919876543210')
+  })
+  it("shows the server's reason, and a friendly line when the connection fails", async () => {
     fetchMock.mockResolvedValue(reply(429, { error: 'Too many requests. Please call or WhatsApp us.' }))
     const user = userEvent.setup(); render(<ViewingRequest />)
-    await user.type(screen.getByLabelText(/Your name/), 'Anjali'); await user.type(screen.getByLabelText(/Mobile number/), '9876543210')
-    await user.click(screen.getByRole('button', { name: 'Request a visit' }))
+    await fillAndSend(user, 'Anjali', '9876543210')
     expect(await screen.findByText(/Too many requests/)).toBeTruthy()
-    fetchMock.mockRejectedValue(new Error('offline')); await user.click(screen.getByRole('button', { name: 'Request a visit' }))
+    fetchMock.mockRejectedValue(new Error('offline')); await user.click(screen.getByRole('button', { name: 'Request a call' }))
     expect(await screen.findByText(/check your connection/)).toBeTruthy()
+  })
+  it('closes with the Escape key', async () => {
+    const user = userEvent.setup(); render(<ViewingRequest />)
+    await user.click(screen.getByRole('button', { name: 'Call me back' })); expect(screen.getByRole('dialog')).toBeTruthy()
+    await user.keyboard('{Escape}'); expect(screen.queryByRole('dialog')).toBeNull()
   })
 })
 

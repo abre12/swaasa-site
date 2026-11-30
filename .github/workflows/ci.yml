@@ -21,9 +21,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      # npm ci needs package-lock.json to match package.json exactly. If a dependency was added and the lock file has not been regenerated yet,
-      # fall back to npm install so CI still runs (regenerate the lock file with `npm install` when convenient, then commit it).
-      - run: npm ci || npm install --no-audit --no-fund
+      # npm ci installs exactly what package-lock.json says, so every build gets the same versions (Sentry included).
+      # If it fails with "lock file out of sync", run the "Refresh lockfile" workflow (Actions tab) or `npm install` locally, and commit package-lock.json.
+      - run: npm ci --no-audit --no-fund
       - name: Type check
         run: npm run typecheck
       - name: Lint

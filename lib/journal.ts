@@ -91,7 +91,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     title: 'How to Choose a Reception Look That Feels Different from Your Wedding Look',
     category: 'Reception style',
     description: 'Plan a reception outfit that feels distinct from your ceremony look with practical ideas for colour, silhouette, venue lighting, comfort and fit.',
-    image: '/category-images/reception-looks.png',
+    image: '/category-images/reception-looks-640.webp',
     imageAlt: 'A champagne-and-rose reception lehenga in a warm boutique setting',
     lead: 'A reception outfit does not need to be the opposite of your wedding outfit. It only needs to feel like a deliberate second look. Change two or three elements—such as colour, silhouette and level of detail—while keeping one detail that still feels like you.',
     blocks: [
@@ -116,7 +116,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     title: 'What to Wear for Each Wedding Event: Engagement, Mehendi, Sangeet and Reception',
     category: 'Kerala wedding guide',
     description: 'Plan event-by-event wedding outfits around movement, family customs, venue, weather, and dates across a Kerala celebration schedule.',
-    image: '/category-images/sangeet-mehendi.png',
+    image: '/category-images/sangeet-mehendi-640.webp',
     imageAlt: 'An emerald-and-fuchsia festive lehenga for a Sangeet or Mehendi celebration',
     lead: 'A wedding celebration may include several functions across different days, venues and family traditions. There is no single outfit rule for every Kerala wedding. Plan around the specific event, the customs that matter to your family and what you will be doing while wearing the outfit.',
     blocks: [
@@ -143,7 +143,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     title: 'Lehenga, Gown or Saree? Choosing an Outfit for Your Wedding Event',
     category: 'Choosing a silhouette',
     description: 'Compare lehengas, gowns, sarees, Anarkalis, salwars and shararas by movement, fit, venue and event needs before choosing a celebration outfit.',
-    image: '/category-images/bridal-lehengas.png',
+    image: '/category-images/bridal-lehengas-640.webp',
     imageAlt: 'A bride wearing an embroidered lehenga in a warm boutique',
     lead: 'When several outfits look beautiful, decide by testing how each one works for the event. The venue, length of the function, movement, weather and fitting needs can help narrow the choice. A silhouette is a starting point—not a rule about which body or event it belongs to.',
     blocks: [

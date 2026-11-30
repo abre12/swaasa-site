@@ -1,4 +1,4 @@
-import { LOOK_TILES, type LookTile } from '@/lib/home-content'
+import { LOOK_TILES, modernTileImage, type LookTile } from '@/lib/home-content'
 import { supaPublicServer } from '@/lib/supabase/public-server'
 
 export type HomepageLookTile = LookTile & { id: string }
@@ -38,7 +38,7 @@ export async function getHomepageLookTiles(): Promise<HomepageLookTile[]> {
       title: row.title,
       note: row.note,
       alt: row.alt_text,
-      img: row.image_url ?? '',
+      img: modernTileImage(row.image_url),
     }))
   } catch {
     return LOOK_TILES.map((tile, i) => ({ ...tile, id: `fallback-${i}` }))

@@ -34,8 +34,8 @@ describe('home page headings', () => {
     expect(html).toMatch(/<section class="rn-hero"[^>]*><img [^>]*\/><div class="rn-hero-copy"><p class="ch-kicker">[^<]*<\/p><h1 id="rn-hero-title">.*?Trivandrum/)
     expect(readFileSync('app/globals.css', 'utf8')).toMatch(/\.rn-hero h1\{/)
   })
-  it('links to the guide pages and offers the viewing form from the introduction', async () => {
+  it('links to the guide pages and to the studio section with the call-back button', async () => {
     const html = await render()
-    expect(html).toContain('href="/bridal-lehenga-rental-trivandrum"'); expect(html).toContain('href="/faq"'); expect(html).toMatch(/href="#plan-a-visit"/)
+    expect(html).toContain('href="/bridal-lehenga-rental-trivandrum"'); expect(html).toContain('href="/faq"'); expect(html).toMatch(/href="#experience"/); expect(html).toContain('Call me back')
   })
 })

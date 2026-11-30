@@ -6,7 +6,7 @@ export default function Gallery({ images, medium = [], thumbs = [], name }: { im
   const [cur, setCur] = useState(0); const [full, setFull] = useState(false); const box = useRef<HTMLDivElement>(null)
   const n = images.length
   const go = useCallback((d: number) => setCur(c => (c + d + n) % n), [n])
-  const close = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); setFull(false) }
+  const close = useCallback(() => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); setFull(false) }, [])
   useEffect(() => {
     if (!full) return
     box.current?.requestFullscreen?.().catch(() => {})
@@ -14,7 +14,7 @@ export default function Gallery({ images, medium = [], thumbs = [], name }: { im
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }
     document.addEventListener('fullscreenchange', onFs); window.addEventListener('keydown', key); document.body.style.overflow = 'hidden'
     return () => { document.removeEventListener('fullscreenchange', onFs); window.removeEventListener('keydown', key); document.body.style.overflow = '' }
-  }, [full, go])   // go changes only when the number of photos does
+  }, [full, go, close])   // go changes only when the number of photos does; close never changes
   if (!n) return <div style={{ height: 420, width: '100%', background: 'var(--blush)' }} />
   const nav: React.CSSProperties = { position: 'absolute', top: '50%', transform: 'translateY(-50%)', background: '#0009', color: '#fff', border: 0, width: 46, height: 46, fontSize: 28, cursor: 'pointer', borderRadius: 23 }
   return (<>

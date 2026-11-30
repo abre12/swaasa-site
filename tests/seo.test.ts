@@ -5,6 +5,8 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { inflateSync } from 'node:zlib'
 import { GEO, HOME_DESCRIPTION, MAPS_DIRECTIONS_URL, hoursText, jsonLdString, localBusinessGraph, OG_IMAGE, schemaPhone, shareMeta, siteUrl, whatsappHref, whatsappNumber } from '@/lib/site'
 import sitemap from '@/app/sitemap'
+import { JOURNAL_ARTICLES } from '@/lib/journal'
+import { guidePages } from '@/lib/seo-content'
 import robots from '@/app/robots'
 import { metadata as layoutMeta } from '@/app/layout'
 import { metadata as homeMeta } from '@/app/page'
@@ -48,18 +50,22 @@ describe('site address', () => {
 })
 
 describe('sitemap and robots', () => {
-  it('lists the public home page and the guide pages as absolute addresses (pricing only once prices exist)', () => {
+  it('lists the home page, the guide pages, the journal and its articles as absolute addresses (pricing only once prices exist)', async () => {
     process.env.SITE_URL = 'https://www.example.in'
-    expect(sitemap().map(e => e.url)).toEqual(['https://www.example.in/', 'https://www.example.in/bridal-lehenga-rental-trivandrum', 'https://www.example.in/faq'])
+    const base = 'https://www.example.in'
+    const urls = (await sitemap()).map(e => e.url)
+    expect(urls).toEqual([`${base}/`, ...guidePages().map(g => `${base}${g.path}`), `${base}/journal`, ...JOURNAL_ARTICLES.map(a => `${base}/journal/${a.slug}`)])
+    expect(urls).not.toContain(`${base}/pricing`)
   })
-  it('never lists a page that robots.txt blocks or that is private', () => {
+  it('never lists a page that robots.txt blocks or that is private', async () => {
     const rules = [robots().rules].flat()[0] as { disallow: string[] }
-    for (const e of sitemap()) {
+    const entries = await sitemap()
+    for (const e of entries) {
       const path = new URL(e.url).pathname
       for (const d of rules.disallow) expect(path.startsWith(d), `${path} vs ${d}`).toBe(false)
       expect(path).not.toMatch(/collection|dress|admin|login|booking|api/)
     }
-    expect(new Set(sitemap().map(e => e.url)).size).toBe(sitemap().length)
+    expect(new Set(entries.map(e => e.url)).size).toBe(entries.length)
   })
   it('points crawlers at the sitemap and keeps the private areas blocked', () => {
     process.env.SITE_URL = 'https://www.example.in'
@@ -188,15 +194,15 @@ describe('structured data', () => {
     const html = renderToStaticMarkup(await (await import('@/app/page')).default())
     const m = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)
     expect(m).not.toBeNull()
-    const data = JSON.parse(m![1]); expect(data['@graph'].map((n: any) => n['@type'])).toEqual(['WebSite', 'LocalBusiness'])
-    expect(data['@graph'][1].telephone).toBe('+919876543210')
+    const data = JSON.parse(m![1])                                   // a list: the business graph, then the FAQ page
+    expect(data[0]['@graph'].map((n: any) => n['@type'])).toEqual(['WebSite', 'LocalBusiness'])
+    expect(data[0]['@graph'][1].telephone).toBe('+919876543210'); expect(data[1]['@type']).toBe('FAQPage')
   })
-  it('shows the viewing request form, a WhatsApp link and directions to the exact pin', async () => {
+  it('shows the call-back button, a WhatsApp link and directions to the exact pin', async () => {
     ;(globalThis as any).React = React
     process.env.STORE_PHONE = '9876543210'; delete process.env.STORE_WHATSAPP
     const html = renderToStaticMarkup(await (await import('@/app/page')).default())
-    expect(html).toContain('id="plan-a-visit"')
-    expect(html).toContain('href="#plan-a-visit"')
+    expect(html).toContain('id="experience"'); expect(html).toContain('Call me back')   // the call-back form opens from this button
     expect(html).toContain('https://wa.me/919876543210?text=')
     expect(html).toContain('destination=8.481036937748145,76.96942945344524')
   })
@@ -205,7 +211,7 @@ describe('structured data', () => {
     delete process.env.STORE_PHONE; delete process.env.STORE_WHATSAPP
     const html = renderToStaticMarkup(await (await import('@/app/page')).default())
     expect(html).not.toContain('wa.me')
-    expect(html).toContain('id="plan-a-visit"')                  // the form itself does not need a number
+    expect(html).toContain('Call me back')                          // the call-back form does not need a number
   })
 })
 

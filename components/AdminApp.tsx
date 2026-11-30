@@ -65,6 +65,11 @@ export default function AdminApp({ role, name, initialTab }: { role: string; nam
   const [NOTICES, setNOTICES] = useState<any[]>([])
   const [ref, setRef] = useState(today().slice(0, 7))
   const [note, setNote] = useState('')
+  // Stable, so effects that show a notice can list it as a dependency without re-running on every render.
+  const say = useCallback((m: string) => {
+    setNote(m)
+    setTimeout(() => setNote(''), 3500)
+  }, [])
   const [buf, setBuf] = useState(1)
   const [day, setDay] = useState<string | null>(null)
   const [tick, setTick] = useState(0)
@@ -469,7 +474,7 @@ export default function AdminApp({ role, name, initialTab }: { role: string; nam
         load()
       }
     })()
-  }, [tab, owner, D, load, sb]) // each dress is tried once (tried ref), so a new load() identity cannot repeat the work
+  }, [tab, owner, D, load, sb, say]) // each dress is tried once (tried ref), so a new load() identity cannot repeat the work
   const dmap: Record<string, any> = useMemo(() => Object.fromEntries(D.map(d => [d.id, d])), [D])
   const showPrev = (src: string, el: HTMLElement) => {
     const r = el.getBoundingClientRect(),
@@ -499,10 +504,6 @@ export default function AdminApp({ role, name, initialTab }: { role: string; nam
     ) : (
       <span style={{ ...st, background: 'var(--blush)' }} />
     )
-  }
-  const say = (m: string) => {
-    setNote(m)
-    setTimeout(() => setNote(''), 3500)
   }
   // In-page dialogs. (Browser prompt()/confirm() freeze the whole page while open, which Chrome reports as slow interactions.)
   type Fld = {

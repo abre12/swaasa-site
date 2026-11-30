@@ -86,7 +86,7 @@ export default async function Home() {
         <div className="rn-head"><h2 id="rn-looks-title">Find your <em>look</em></h2><a href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Plan a visit</a></div>
         {lookTiles.length > 0 && <ul className="rn-tiles">{lookTiles.map((t, i) => <li key={t.id}>
           <a className="rn-tile" data-tone={lookTileTone(t.title, i)} href="#experience" aria-label={`${t.title}: see how renting works`}>
-            {t.img && <img src={t.img} alt={t.alt} loading="lazy" decoding="async" width={640} height={960} />}
+            {t.img && <img src={t.img} alt={t.alt} loading="lazy" decoding="async" width={320} height={320} />}
             <span className="rn-tile-go" aria-hidden="true">↗</span>
             <span className="rn-tile-t"><b>{t.title}</b><small>{t.note}</small></span>
           </a>

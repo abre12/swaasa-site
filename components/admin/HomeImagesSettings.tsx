@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Ic } from './icons'
+import { modernTileImage } from '@/lib/home-content'
 
 const BUCKET = 'homepage-category-images'
 const COLUMNS = 'id, title, note, alt_text, image_url, storage_path, sort_order'
@@ -92,7 +93,7 @@ export default function HomeImagesSettings({ ctx }: { ctx: any }) {
         setError('')
         setItems((data ?? []).map((row: any) => ({
           id: row.id, localKey: row.id, title: row.title, note: row.note, alt_text: row.alt_text,
-          image_url: row.image_url, storage_path: row.storage_path, original_storage_path: row.storage_path,
+          image_url: row.image_url ? modernTileImage(row.image_url) : null, storage_path: row.storage_path, original_storage_path: row.storage_path,
           sort_order: row.sort_order, file: null,
         })))
       }, (reason: unknown) => {

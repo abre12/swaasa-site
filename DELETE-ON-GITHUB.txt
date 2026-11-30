@@ -1,0 +1,7 @@
+Delete these five files in GitHub (open each file > trash icon > commit). They are replaced by .webp files with the same names.
+
+public/category-images/bridal-lehengas.png
+public/category-images/bridesmaids.png
+public/category-images/other-occasions.png
+public/category-images/reception-looks.png
+public/category-images/sangeet-mehendi.png
