@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import GuidePage from '@/components/GuidePage'
 import { breadcrumbSchema, hasPricing } from '@/lib/seo-content'
-import { ADDRESS, hoursText, jsonLdString, MAPS_PLACE_URL, shareMeta, SITE_NAME } from '@/lib/site'
+import { ADDRESS, hoursText, jsonLdString, MAPS_DIRECTIONS_URL, shareMeta, SITE_NAME } from '@/lib/site'
 
 const TITLE = `Bridal Lehenga Rental in Trivandrum | ${SITE_NAME}`
 const DESCRIPTION = 'Rent a bridal lehenga in Trivandrum (Thiruvananthapuram). Visit our studio for fitting and alteration support and flexible dates at Swaasa, Karamana.'
@@ -34,7 +34,7 @@ export default function BridalLehengaRentalPage() {
     {hasPricing() && <p>See our <Link href="/pricing">rental price guide</Link> for what to expect.</p>}
 
     <h2>Visit our studio in Karamana</h2>
-    <p>{ADDRESS.streetAddress}, {ADDRESS.addressLocality}, {ADDRESS.addressRegion} {ADDRESS.postalCode}. <a href={MAPS_PLACE_URL} target="_blank" rel="noopener noreferrer">Get directions in Google Maps</a>.{hours ? ` Open ${hours}.` : ''}</p>
+    <p>{ADDRESS.streetAddress}, {ADDRESS.addressLocality}, {ADDRESS.addressRegion} {ADDRESS.postalCode}. <a href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Get directions in Google Maps</a>.{hours ? ` Open ${hours}.` : ''}</p>
     <p>Questions first? Read <Link href="/faq">our answers to the most common questions</Link>.</p>
   </GuidePage>
 }

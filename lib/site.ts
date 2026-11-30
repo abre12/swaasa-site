@@ -46,9 +46,11 @@ export const ADDRESS = {
 
 // Map position of the boutique, supplied by the owner. Used for the structured data (geo).
 export const GEO = { latitude: 8.481036937748145, longitude: 76.96942945344524 }
-// The boutique's own Google Maps listing, supplied by the owner. Every "Plan a visit" and "Get directions" link goes here, so a customer lands on
-// SWAASA Wedding Rentals itself (name, photos, reviews, the Directions button) and never on a bare pin that Google may match to a neighbour.
+// The boutique's own Google Maps listing, supplied by the owner (used in the search-engine data).
 export const MAPS_PLACE_URL = 'https://www.google.com/maps/place/SWAASA+Wedding+Rentals/@8.4810105,76.9668428,1383m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3b05bb3da2637689:0xd363eb716563564d!8m2!3d8.4810105!4d76.9694231!16s%2Fg%2F11yczlm_mb?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D'
+// "Plan a visit" and "Get directions" open Google Maps directions to that same listing (named, with its place ID so Google cannot pick a neighbour).
+// No starting point is given, so Maps starts from the visitor's current location (on a phone it asks to use the device location).
+export const MAPS_DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=SWAASA+Wedding+Rentals&destination_place_id=ChIJiXZjoj27BTsRTVZjZXHrY9M'
 
 // Opening hours and price level. Hours are the owner's (every day, 10 am to 8 pm). The price range is still empty until the owner confirms it:
 // nothing is published (in the page or in Google's data) while a value is empty.

@@ -21,7 +21,7 @@ describe('guide pages', () => {
   it('the area page targets the search, has one <h1>, explains the process, and links onward', async () => {
     const html = await page('@/app/bridal-lehenga-rental-trivandrum/page')
     expect([...html.matchAll(/<h1[\s>]/g)]).toHaveLength(1); expect(html).toMatch(/<h1[^>]*>Bridal lehenga rental in <em>Trivandrum<\/em><\/h1>/)
-    expect(html).toContain('Karamana'); expect(html).toContain('href="/faq"'); expect(html).toContain('0xd363eb716563564d')   // "Plan a visit" opens the boutique's Google Maps listing
+    expect(html).toContain('Karamana'); expect(html).toContain('href="/faq"'); expect(html).toContain('destination_place_id=ChIJiXZjoj27BTsRTVZjZXHrY9M')   // "Plan a visit" opens directions to the boutique's Google Maps listing
   })
   it('makes no claim that needs the owner: no prices, deposit or delivery promises while those are empty', async () => {
     const text = (await page('@/app/bridal-lehenga-rental-trivandrum/page')) + (await page('@/app/faq/page'))

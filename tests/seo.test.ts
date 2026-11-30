@@ -3,7 +3,7 @@ import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { inflateSync } from 'node:zlib'
-import { GEO, HOME_DESCRIPTION, MAPS_PLACE_URL, hoursText, jsonLdString, localBusinessGraph, OG_IMAGE, schemaPhone, shareMeta, siteUrl, whatsappHref, whatsappNumber } from '@/lib/site'
+import { GEO, HOME_DESCRIPTION, MAPS_DIRECTIONS_URL, MAPS_PLACE_URL, hoursText, jsonLdString, localBusinessGraph, OG_IMAGE, schemaPhone, shareMeta, siteUrl, whatsappHref, whatsappNumber } from '@/lib/site'
 import sitemap from '@/app/sitemap'
 import { JOURNAL_ARTICLES } from '@/lib/journal'
 import { guidePages } from '@/lib/seo-content'
@@ -167,6 +167,8 @@ describe('structured data', () => {
     expect(biz.hasMap).toBe(MAPS_PLACE_URL)
     expect(MAPS_PLACE_URL).toMatch(/^https:\/\/www\.google\.com\/maps\/place\/SWAASA\+Wedding\+Rentals\//)   // the boutique's own listing, not a bare pin or a directions search
     expect(MAPS_PLACE_URL).toContain('0x3b05bb3da2637689:0xd363eb716563564d')
+    expect(MAPS_DIRECTIONS_URL).toBe('https://www.google.com/maps/dir/?api=1&destination=SWAASA+Wedding+Rentals&destination_place_id=ChIJiXZjoj27BTsRTVZjZXHrY9M')   // no origin, so Maps starts from the visitor's location
+    expect(MAPS_DIRECTIONS_URL).not.toContain('origin=')
   })
   it('publishes opening hours and price range once they are filled in', () => {
     const hours = [{ days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] as any, opens: '10:00', closes: '19:00' }]
@@ -205,11 +207,10 @@ describe('structured data', () => {
     const html = renderToStaticMarkup(await (await import('@/app/page')).default())
     expect(html).toContain('id="experience"'); expect(html).toContain('Call me back')   // the call-back form opens from this button
     expect(html).toContain('https://wa.me/919876543210?text=')
-    expect(html).toContain('0xd363eb716563564d')
     const planLinks = [...html.matchAll(/<a [^>]*href="([^"]*)"[^>]*>Plan a visit/g)].map(m => m[1])
     expect(planLinks.length).toBeGreaterThan(0)
-    for (const href of planLinks) expect(href, 'Plan a visit link').toContain('0xd363eb716563564d')
-    expect(html).not.toContain('destination=')                      // no coordinate-only directions links
+    for (const href of planLinks) { expect(href, 'Plan a visit link').toContain('https://www.google.com/maps/dir/?api=1'); expect(href).toContain('destination_place_id=ChIJiXZjoj27BTsRTVZjZXHrY9M') }
+    expect(html).not.toMatch(/destination=8\./)                      // no coordinate-only directions links
   })
   it('leaves the WhatsApp buttons out when there is no number to use', async () => {
     ;(globalThis as any).React = React
